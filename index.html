@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>책 독자 전용 자료실 · 『3일 뒤, 내 컴퓨터에 개발팀이 생깁니다』</title>
+<meta name="description" content="『3일 뒤, 내 컴퓨터에 개발팀이 생깁니다』 독자 전용 웹 자료실. 책에 나온 모든 요청문과 명령어를 장 번호 그대로, 원클릭으로 복사하세요.">
+<meta name="theme-color" content="#FAF8F5">
+<meta property="og:title" content="책 독자 전용 자료실 · 3일 뒤, 내 컴퓨터에 개발팀이 생깁니다">
+<meta property="og:description" content="책에 인쇄된 QR코드로 들어오는 독자 전용 요청문 자료실. 3일 · 17개 장의 요청문을 원클릭으로 복사합니다.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231B2A38'/%3E%3Cpath d='M9 22V10h6.2c3 0 5 1.5 5 4.1 0 1.9-1.1 3.2-2.7 3.7l3 4.2h-3.3l-2.6-3.8h-2.4V22H9z' fill='%23FAF8F5'/%3E%3Ccircle cx='24' cy='21' r='2.6' fill='%23D9704A'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ivory:#FAF8F5; --paper:#FFFFFF; --ink:#242B33; --navy:#1B2A38;
+  --muted:#6E675E; --coral:#D9704A; --coral-deep:#B04E29; --line:#E9E1D5;
+  --tint:#FBF7F1; --sand:#F4ECE2; --ok:#2F6B4F;
+  --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","AppleMyungjo",Batang,"바탕",Georgia,"Times New Roman",serif;
+  --sans:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding","Nanum Gothic Coding",monospace;
+  --shadow:0 1px 2px rgba(27,42,56,.04),0 10px 30px rgba(27,42,56,.055);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.68;word-break:keep-all;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+a{color:inherit}
+code{font-family:var(--mono);font-size:.88em;background:#F3ECE2;border-radius:5px;
+  padding:1px 5px;color:#4B443C;overflow-wrap:anywhere}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 clamp(18px,4.4vw,36px)}
+.skip{position:absolute;left:-9999px;top:0;z-index:100;background:var(--navy);color:#fff;
+  padding:10px 16px;border-radius:0 0 10px 0;font-size:13px;text-decoration:none}
+.skip:focus{left:0}
+
+/* ── hero ───────────────────────────────────── */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  padding:clamp(34px,5.2vw,66px) 0 clamp(26px,3.6vw,44px);
+  background:
+    radial-gradient(780px 380px at 90% -12%,rgba(217,112,74,.11),rgba(217,112,74,0) 62%),
+    radial-gradient(560px 340px at 0% 112%,rgba(142,166,107,.09),rgba(142,166,107,0) 60%),
+    linear-gradient(180deg,#FFFDFA 0%,#FAF8F5 100%)}
+.hero-grid{display:grid;gap:clamp(24px,4vw,50px)}
+@media (min-width:920px){.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(290px,.9fr);align-items:end}}
+.eyebrow{display:flex;align-items:center;gap:9px;font-family:var(--sans);font-size:11px;font-weight:800;
+  letter-spacing:.2em;color:var(--coral-deep);text-transform:uppercase}
+.eyebrow::before{content:"";width:26px;height:1.5px;background:var(--coral);display:block}
+.hero h1{margin:16px 0 0;font-family:var(--serif);font-weight:700;color:var(--navy);
+  font-size:clamp(30px,4.3vw,52px);line-height:1.2;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--coral-deep);
+  text-decoration:underline;text-decoration-color:rgba(217,112,74,.28);
+  text-decoration-thickness:.16em;text-underline-offset:.12em}
+.hero .sub{margin:16px 0 0;max-width:33em;font-size:clamp(14px,1.45vw,16.5px);
+  color:#514C45;letter-spacing:-.01em}
+.author{margin:20px 0 0;display:flex;align-items:center;flex-wrap:wrap;gap:0;
+  font-size:13.5px;color:var(--muted)}
+.author b{color:var(--ink);font-weight:700;margin-right:9px}
+.author .sep{width:1px;height:11px;background:#CFC5B7;margin:0 9px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:19px}
+.chip{font-size:11.5px;font-weight:700;letter-spacing:.01em;color:#6A635A;background:#fff;
+  border:1px solid var(--line);padding:5px 10px;border-radius:999px}
+.chip b{color:var(--coral-deep)}
+
+.cover{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;
+  box-shadow:var(--shadow);padding:22px 22px 18px;overflow:hidden}
+.cover::before{content:"";position:absolute;left:0;top:0;width:100%;height:4px;
+  background:linear-gradient(90deg,var(--coral) 0%,#E7A98C 55%,rgba(231,169,140,0) 100%)}
+.cover h2{font-family:var(--sans);font-size:10.5px;font-weight:800;letter-spacing:.2em;
+  color:#9A9083;margin-bottom:10px}
+.cover ul{list-style:none;padding:0}
+.cover li{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  padding:10px 0;border-bottom:1px dashed #EFE7DB;font-size:13.5px;color:#3E4650}
+.cover li:last-of-type{border-bottom:0}
+.cover .d{font-family:var(--serif);font-weight:700;color:var(--coral-deep);margin-right:7px;font-size:12.5px}
+.cover .n{font-size:11.5px;color:#98907F;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cover .foot{margin-top:12px;padding-top:11px;border-top:1px solid #F2EADF;
+  font-size:11.5px;color:#8D8578;line-height:1.6}
+@media (max-width:919px){.cover{display:none}}
+.hero-note{display:flex;gap:10px;margin-top:clamp(22px,3vw,30px);max-width:790px;
+  padding:12px 16px;background:#fff;border:1px solid #F0E5D8;border-left:3px solid var(--coral);
+  border-radius:0 12px 12px 0;font-size:12.5px;line-height:1.65;color:#57524B}
+.hero-note b{color:var(--ink)}
+.hero-note .hint-i{flex:0 0 auto;width:16px;height:16px;border-radius:50%;background:#FBEEE7;
+  color:var(--coral-deep);font-size:10px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+
+/* ── tabs ───────────────────────────────────── */
+.tabbar{position:sticky;top:0;z-index:30;background:rgba(250,248,245,.94);
+  -webkit-backdrop-filter:saturate(150%) blur(10px);backdrop-filter:saturate(150%) blur(10px);
+  border-bottom:1px solid var(--line)}
+.tabs{display:flex;gap:4px;overflow-x:auto;padding:9px 0;scrollbar-width:none;-ms-overflow-style:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:36px;
+  padding:0 13px;border:1px solid transparent;border-radius:999px;background:transparent;
+  color:#5B554D;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s}
+.tab:hover{background:#F1EAE0}
+.tab .n{font-size:10.5px;font-weight:700;color:#A0968A;font-variant-numeric:tabular-nums}
+.tab[aria-selected="true"]{background:var(--navy);color:#FCF8F2;border-color:var(--navy)}
+.tab[aria-selected="true"] .n{color:#E3C4B2}
+.tab:focus-visible{outline:2px solid var(--coral-deep);outline-offset:2px}
+
+/* ── howto ──────────────────────────────────── */
+.howto{margin:clamp(24px,3.4vw,38px) 0 0;display:grid;grid-template-columns:repeat(3,1fr);
+  gap:14px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:17px 18px;box-shadow:0 1px 0 rgba(27,42,56,.02)}
+.step{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.step .num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:#FBEEE7;
+  color:var(--coral-deep);font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:2px}
+.step p{font-size:12.5px;line-height:1.6;color:#57524B}
+.step b{color:var(--ink)}
+@media (max-width:820px){.howto{grid-template-columns:1fr;gap:11px;padding:15px 16px}}
+
+/* ── toolbar ────────────────────────────────── */
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;margin:20px 0 2px}
+.search{position:relative;flex:1 1 300px;max-width:430px}
+.search>svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:#A59B8C;pointer-events:none}
+.search input{width:100%;height:42px;border:1px solid var(--line);background:#fff;
+  border-radius:11px;padding:0 38px 0 37px;font:inherit;font-size:13px;color:var(--ink);outline:none;
+  transition:border-color .15s,box-shadow .15s}
+.search input::placeholder{color:#A79E92}
+.search input:focus{border-color:#D9A78F;box-shadow:0 0 0 3px rgba(217,112,74,.12)}
+.search .clr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;
+  border:0;background:transparent;color:#9C9387;border-radius:50%;cursor:pointer;
+  display:none;place-items:center}
+.search.has-value .clr{display:grid}
+.search .clr:hover{background:#F2ECE3;color:var(--ink)}
+.result{font-size:12px;color:#837B6F}
+.result b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* ── groups & cards ─────────────────────────── */
+.group{margin:clamp(26px,3.4vw,40px) 0 0;scroll-margin-top:74px}
+.group-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding-bottom:11px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.g-day{font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--coral-deep);
+  background:#FBEEE7;border:1px solid #F3DCCF;padding:4px 9px;border-radius:999px}
+.group-head h2{font-family:var(--serif);font-size:clamp(18px,1.9vw,23px);font-weight:700;
+  color:var(--navy);letter-spacing:-.01em;line-height:1.3}
+.g-meta{margin-left:auto;font-size:11.5px;color:#8D8478}
+@media (max-width:620px){.g-meta{margin-left:0;flex-basis:100%}}
+.cards{display:grid;gap:14px}
+@media (min-width:1000px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
+.card{display:flex;flex-direction:column;gap:9px;background:var(--paper);
+  border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;
+  box-shadow:0 1px 2px rgba(27,42,56,.03);transition:border-color .18s,box-shadow .18s}
+.card:hover{border-color:#DCCDBB;box-shadow:0 6px 20px rgba(27,42,56,.06)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ch{font-size:11px;font-weight:800;letter-spacing:.04em;color:var(--coral-deep);
+  background:#FDF4EF;border:1px solid #F0D3C3;border-radius:7px;padding:2px 7px;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.kind{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:#9A9184}
+.card h3{font-size:16px;font-weight:700;line-height:1.45;letter-spacing:-.01em;color:#202832}
+.card .desc{font-size:12.5px;line-height:1.65;color:#5E584F}
+.prompt{border:1px solid #EDE3D5;border-radius:12px;overflow:hidden;background:var(--tint);margin-top:1px}
+.pbar{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:6px 7px 6px 12px;background:var(--sand);border-bottom:1px solid #EBE1D3}
+.plabel{font-size:9.5px;font-weight:800;letter-spacing:.18em;color:#94897A}
+.copy{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;
+  border:0;border-radius:8px;background:var(--coral-deep);color:#fff;font-size:11.5px;
+  font-weight:700;cursor:pointer;white-space:nowrap;transition:background .15s,transform .08s}
+.copy:hover{background:#9C4421}
+.copy:active{transform:translateY(1px)}
+.copy:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.copy.copied{background:var(--ok)}
+.copy svg{flex:0 0 auto}
+.prompt pre{margin:0;padding:13px 14px 14px;font-family:var(--mono);font-size:12px;
+  line-height:1.76;color:#2A323C;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.tip{background:#F8F3EB;border-radius:9px;padding:8px 11px;font-size:11.5px;line-height:1.62;color:#6A635A}
+.tip b{color:var(--coral-deep);font-size:9.5px;letter-spacing:.12em;margin-right:5px}
+.tip code{background:#EFE6D8}
+
+/* ── faq ────────────────────────────────────── */
+.faq-list{display:grid;gap:10px;max-width:920px}
+.faq{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.faq[open]{border-color:#DDCDBB;box-shadow:0 6px 18px rgba(27,42,56,.05)}
+.faq summary{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;cursor:pointer;
+  list-style:none;font-size:14px;font-weight:700;line-height:1.5;color:#202832}
+.faq summary::-webkit-details-marker{display:none}
+.faq .q{flex:0 0 auto;font-family:var(--serif);color:var(--coral-deep);font-weight:700}
+.faq .qtext{flex:1 1 auto}
+.faq .chev{flex:0 0 auto;margin-top:3px;color:#A79D8E;transition:transform .18s}
+.faq[open] .chev{transform:rotate(180deg)}
+.faq[open] summary{background:#FDFAF5;border-bottom:1px solid #F1E8DB}
+.faq summary:focus-visible{outline:2px solid var(--coral-deep);outline-offset:-2px}
+.faq-body{padding:13px 16px 16px}
+.faq-body .symptom{font-size:12.5px;color:#57524B;margin-bottom:10px}
+.faq-body ol{padding-left:19px;margin:0 0 11px}
+.faq-body li{font-size:12.5px;color:#4D4842;margin:6px 0;line-height:1.65}
+.faq-body li::marker{color:var(--coral-deep);font-weight:700}
+.faq-body .prompt{margin:11px 0}
+.faq-body .tip{font-size:11.5px}
+
+/* ── empty / footer / toast ─────────────────── */
+.empty{max-width:560px;margin:44px auto 0;padding:34px 22px;text-align:center;
+  background:#fff;border:1px dashed #DCCFBE;border-radius:16px}
+.empty p{font-size:14.5px;font-weight:700;margin-bottom:6px}
+.empty .sub{font-size:12.5px;font-weight:400;color:var(--muted);margin-bottom:16px}
+.ghost{height:38px;padding:0 16px;border:1px solid #D9C9B7;background:#fff;border-radius:9px;
+  font-size:12.5px;font-weight:700;color:var(--coral-deep);cursor:pointer}
+.ghost:hover{background:#FDF4EF}
+
+footer{margin-top:clamp(46px,6.4vw,76px);background:var(--navy);color:#EBE1D4;
+  padding:clamp(28px,4vw,44px) 0}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:26px;flex-wrap:wrap}
+.f-title{font-family:var(--serif);font-size:16.5px;color:#fff;margin-bottom:7px;line-height:1.4}
+footer p{font-size:12px;line-height:1.7;color:#B9AE9E;margin-bottom:5px}
+footer .f-author{color:#E6C9B7;font-weight:700}
+footer .f-link{color:#E6C9B7;text-decoration:underline;text-underline-offset:3px}
+footer .f-link:hover{color:#fff}
+.f-right{text-align:right;max-width:360px}
+@media (max-width:720px){.f-right{text-align:left}}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:60;
+  background:var(--navy);color:#FCF8F2;padding:11px 18px;border-radius:999px;
+  font-size:12.5px;font-weight:600;box-shadow:0 12px 34px rgba(17,26,35,.28);
+  opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100% - 32px);
+  text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){.toast{bottom:16px;font-size:12px}}
+
+@media print{
+  .tabbar,.toolbar,.toast,.copy,.hero-note,.skip{display:none!important}
+  .cards{grid-template-columns:1fr}
+  body{background:#fff}
+  .card{break-inside:avoid;box-shadow:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#library">본문으로 건너뛰기</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Book Reader's Library · 독자 전용</p>
+        <h1>3일 뒤,<br>내 컴퓨터에<br><em>개발팀</em>이 생깁니다</h1>
+        <p class="sub">코딩 1도 모르는 비전공자의 클로드 코드 실전 프로젝트</p>
+        <p class="author"><b>곽도연</b><span class="sep"></span>와랑디지털AI교육센터 대표</p>
+        <div class="meta">
+          <span class="chip">요청문 <b id="stat-prompt">121</b>개</span>
+          <span class="chip">3일 · 17개 장</span>
+          <span class="chip">원클릭 복사</span>
+        </div>
+      </div>
+      <aside class="cover" aria-label="자료실 목차">
+        <h2>CONTENTS</h2>
+        <ul>
+          <li><span><span class="d">1일차</span>웹페이지</span><span class="n">35개</span></li>
+          <li><span><span class="d">2일차</span>모션 영상</span><span class="n">45개</span></li>
+          <li><span><span class="d">3일차</span>스킬 공장</span><span class="n">36개</span></li>
+          <li><span><span class="d">실전</span>레시피 5선</span><span class="n">5개</span></li>
+          <li><span><span class="d">해결</span>막혔을 때 해결표</span><span class="n">8개</span></li>
+        </ul>
+        <p class="foot">책에 인쇄된 QR코드로 언제든 다시 열 수 있습니다.</p>
+      </aside>
+    </div>
+    <p class="hero-note"><span class="hint-i">i</span><span>아래 탭에서 장을 고르고 <b>[요청문 복사]</b>를 누른 뒤, 클로드 코드의 <code>&gt;</code> 입력창에 붙여넣으세요. <code>(&#160;)</code> 안은 내 내용으로 바꾸는 자리이고, 그대로 두어도 됩니다.</span></p>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="자료실 탭">
+  <div class="wrap">
+    <div class="tabs" role="tablist">
+      <button class="tab" type="button" role="tab" data-tab="all" aria-selected="true">전체 보기<span class="n">129</span></button>
+      <button class="tab" type="button" role="tab" data-tab="d1" aria-selected="false" tabindex="-1">1일차 · 웹페이지<span class="n">35</span></button>
+      <button class="tab" type="button" role="tab" data-tab="d2" aria-selected="false" tabindex="-1">2일차 · 모션 영상<span class="n">45</span></button>
+      <button class="tab" type="button" role="tab" data-tab="d3" aria-selected="false" tabindex="-1">3일차 · 스킬 공장<span class="n">36</span></button>
+      <button class="tab" type="button" role="tab" data-tab="recipe" aria-selected="false" tabindex="-1">실전 레시피 5선<span class="n">5</span></button>
+      <button class="tab" type="button" role="tab" data-tab="faq" aria-selected="false" tabindex="-1">막혔을 때 해결표<span class="n">8</span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="library">
+  <div class="wrap">
+    <section class="howto" aria-label="사용 방법">
+      <div class="step"><span class="num">1</span><p><b>오늘 할 날을 고릅니다.</b><br>1일차부터 순서대로, 또는 실전 레시피부터.</p></div>
+      <div class="step"><span class="num">2</span><p><b>[요청문 복사]를 누릅니다.</b><br>복사 완료! 가 뜨면 클립보드에 들어간 것입니다.</p></div>
+      <div class="step"><span class="num">3</span><p><b>클로드 코드의 &gt; 창에 붙여넣습니다.</b><br>채팅창이 아니라 검은 창입니다. 먼저 <code>claude</code>, 그다음 요청문.</p></div>
+    </section>
+
+    <div class="toolbar">
+      <div class="search" id="searchbox">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.7-3.7"/></svg>
+        <input type="search" id="q" placeholder="장 번호·기능으로 찾기 (13단계, PNG)" aria-label="요청문 검색" autocomplete="off">
+        <button class="clr" type="button" id="clr" aria-label="검색어 지우기"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <p class="result" aria-live="polite"><b id="shown">129</b>개 항목</p>
+    </div>
+
+    <div id="content"></div>
+
+    <div class="empty" id="empty" hidden>
+      <p>찾는 요청문이 없습니다.</p>
+      <p class="sub" id="emptySub">다른 낱말로 찾아보세요.</p>
+      <button class="ghost" type="button" id="searchAll">전체 보기에서 다시 찾기</button>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p class="f-title">『3일 뒤, 내 컴퓨터에 개발팀이 생깁니다』</p>
+      <p>코딩 1도 모르는 비전공자의 클로드 코드 실전 프로젝트</p>
+      <p class="f-author">곽도연 · 와랑디지털AI교육센터 대표</p>
+    </div>
+    <div class="f-right">
+      <p>이 자료실의 요청문은 책 본문과 같습니다.</p>
+      <p>막히면 「막혔을 때 해결표」를, 새 일이 생기면 「실전 레시피 5선」을 펼쳐 보세요.</p>
+      <p><a class="f-link" href="https://doyeon6333-collab.github.io/claude-3days-book/">doyeon6333-collab.github.io/claude-3days-book</a></p>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <div class="wrap" style="padding:24px 18px;font-size:13.5px;color:#5E584F;background:#FBEEE7;border-top:1px solid #F0D3C3">
+    이 자료실은 요청문 복사와 탭 전환에 자바스크립트를 사용합니다. 브라우저에서 자바스크립트를 켜 주세요.
+  </div>
+</noscript>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+  var DATA = {"groups":[{"key":"d1","day":"1일차","name":"웹페이지","meta":"터미널 준비부터 Netlify 배포까지 · 03~08장","kind":"prompts"},{"key":"d2","day":"2일차","name":"모션 영상","meta":"영상 제작팀과 CLAUDE.md · 09~14장","kind":"prompts"},{"key":"d3","day":"3일차","name":"스킬 공장","meta":"카드뉴스와 나만의 스킬 · 15~19장","kind":"prompts"},{"key":"recipe","day":"실전","name":"레시피 5선","meta":"책을 덮은 뒤 바로 쓰는 프롬프트","kind":"prompts"},{"key":"faq","day":"해결","name":"막혔을 때 해결표","meta":"가장 많이 겪는 8가지 · 증상으로 찾기","kind":"faq"}],"prompts":[{"ch":"03장","kind":"명령어","title":"작업 폴더로 들어가기","desc":"<code>cd<\/code>를 치고 <b>한 칸 띄운 뒤<\/b>, 바탕화면의 <code>card-game<\/code> 폴더를 터미널 창에 끌어다 놓습니다. 주소는 직접 치지 않아도 됩니다.","prompt":"cd C:\\Users\\내이름\\Desktop\\card-game","tip":"창 맨 끝이 <code>card-game&gt;<\/code>으로 바뀌면 성공입니다. <code>cd<\/code>와 주소를 붙여 쓰면 빨간 오류가 납니다.","g":"d1"},{"ch":"04장","kind":"요청문","title":"아티팩트로 미니 게임 만들기","desc":"클로드 웹(claude.ai)에서 카드 짝맞추기 게임을 만듭니다. <code>( )<\/code> 안은 내 취향으로 바꾸거나 그대로 두어도 됩니다.","prompt":"너는 게임 개발자야. '(나만의 게임 이름)' 카드 짝맞추기 게임을 만들어서 바로 해 볼 수 있게 아티팩트로 보여 줘.\n\n[게임 규칙]\n1. 1단계는 카드 12장으로 시작하고, 단계를 깰 때마다 카드가 (4)장씩 늘어나서 마지막 단계는 60장이 되게 해 줘.\n2. 카드 그림은 (내가 좋아하는 것 — 예: 귤, 바다, 말, 유채꽃 — 을 떠올리게 하는 이모지)로 해 줘. 60장이 되어도 그림이 겹치지 않게, 모자라면 비슷한 분위기의 그림을 더 준비해 줘.\n3. 카드를 누르면 (3D로 부드럽게 뒤집히게) 해 줘.\n4. 두 장이 같으면 (반짝이며) 열린 채로 두고, 다르면 (0.8)초 뒤 다시 뒤집어 줘.\n5. 위쪽에 단계, 시도 횟수, 경과 시간을 보여 줘.\n6. 단계를 깨면 (폭죽) 효과와 함께 기록을 보여 주고, '다음 단계' 버튼으로 넘어가게 해 줘. 마지막 단계를 깨면 '처음부터 다시' 버튼을 보여 줘.\n\n[화면 스타일]\n7. 전체 분위기는 (밝고 귀여운 파스텔톤)으로 해 줘.\n8. 카드가 많아져도 화면 안에 다 보이도록 카드 크기와 줄 수를 자동으로 맞추고, 휴대폰에서도 깨지지 않게 해 줘.","tip":"늘어나는 카드 수는 반드시 짝수로. 홀수면 마지막 한 장이 영원히 짝을 못 찾습니다.","g":"d1"},{"ch":"04장","kind":"요청문","title":"오류 메시지는 클로드에게 그대로 물어보기","desc":"빨간 오류가 나오면 글자를 복사해 이 요청문에 붙여 넣습니다. 오류는 나를 꾸짖는 소리가 아니라 클로드에게 주는 힌트입니다.","prompt":"이런 오류가 났어. 초보자도 따라 할 수 있게 하나씩 알려 줘.\n\n(여기에 빨간 오류 메시지를 붙여넣기)","tip":"긴 오류 전체를 옮길 필요 없습니다. 첫 세 줄에 원인이 들어 있습니다.","g":"d1"},{"ch":"04장","kind":"요청문","title":"설명만 늘어놓을 때, 아티팩트로 보여 달라","desc":"게임이 뜨지 않고 코드 설명만 길게 나올 때 한마디 덧붙입니다.","prompt":"말로 설명하지 말고, 바로 실행되는 아티팩트로 보여 줘.","tip":"","g":"d1"},{"ch":"05장","kind":"명령어","title":"윈도우에 클로드 코드 설치","desc":"PowerShell을 열고 붙여 넣습니다. 절대 손으로 타이핑하지 말고 복사해서 붙여넣으세요.","prompt":"irm https://claude.ai/install.ps1 | iex","tip":"설치가 끝나면 창을 <b>완전히 닫았다가<\/b> 다시 열어야 <code>claude<\/code>를 알아봅니다.","g":"d1"},{"ch":"05장","kind":"명령어","title":"맥에 클로드 코드 설치","desc":"터미널을 열고 붙여 넣습니다. 설치 중 맥 로그인 비밀번호를 물을 수 있고, 화면에 점이 보이지 않아도 입력되고 있습니다.","prompt":"curl -fsSL https://claude.ai/install.sh | bash","tip":"","g":"d1"},{"ch":"05장","kind":"명령어","title":"설치 확인","desc":"숫자가 나오면 설치 성공입니다. 버전 숫자는 사람마다, 시점마다 다릅니다.","prompt":"claude --version","tip":"<code>2.1.322 (Claude Code)<\/code> 같은 모양이면 정확합니다. 안 나오면 창을 닫고 새로 여세요.","g":"d1"},{"ch":"05장","kind":"명령어","title":"클로드 코드 첫 실행","desc":"이 한 단어로 내 컴퓨터에 개발팀이 출근합니다. 화면 스타일과 로그인은 안내에 따라 고르면 됩니다.","prompt":"claude","tip":"로그인 뒤 “이 폴더를 믿어요?” 질문은 기본 선택이 <b>No<\/b>인 경우가 있습니다. 화살표로 <code>Yes, I trust this folder<\/code>를 골라 엔터.","g":"d1"},{"ch":"06장","kind":"요청문","title":"12장 카드 짝맞추기 게임 만들기","desc":"이제 채팅이 아니라 <b>내 폴더의 index.html<\/b>로 만듭니다. 붙여넣으면 <code>[Pasted text +7 lines]<\/code>처럼 접혀 보이는 것이 정상입니다.","prompt":"너는 프론트엔드 개발자야. 이 폴더에 '12장 카드 짝맞추기 게임'을 index.html 파일 하나로 만들어 줘.\n\n1. 화면 가운데에 카드 12장을 4줄 3칸으로 배치하고, 휴대폰에서도 깨지지 않게 해 줘.\n2. 카드 앞면은 물음표, 뒤집으면 동물 이모지 6쌍(강아지, 고양이, 여우, 곰, 판다, 사자)이 보이게 해 줘.\n3. 카드를 누르면 부드럽게 3D로 뒤집히게 해 줘.\n4. 두 장이 같으면 반짝이며 열린 채로 두고, 다르면 0.8초 뒤 다시 뒤집어 줘.\n5. 위쪽에 '시도 횟수'와 '경과 시간(초)'을 보여 줘.\n6. 6쌍을 다 맞추면 폭죽 효과와 함께 기록을 축하하는 창을 띄우고, '다시 도전하기' 버튼을 누르면 카드를 섞어서 새로 시작하게 해 줘.","tip":"끝나면 폴더의 <code>index.html<\/code>을 더블클릭. 메모장으로 열리면 오른쪽 클릭 → 연결 프로그램 → Chrome.","g":"d1"},{"ch":"06장","kind":"요청문","title":"방향이 어긋났을 때 멈추고 다시 말하기","desc":"<code>Esc<\/code>로 멈춘 뒤, 원하는 것을 한 문장으로 다시 말합니다. 멈추는 것은 실례가 아닙니다.","prompt":"잠깐, 방금 방향이 내가 원한 것과 달라. 파일은 하나만 만들고, 색은 밝은 톤으로 해 줘.","tip":"","g":"d1"},{"ch":"06장","kind":"명령어","title":"지난 대화 이어서 열기","desc":"<code>claude<\/code>는 새 대화, <code>claude -c<\/code>는 지난 대화를 이어서 엽니다. <code>claude<\/code>와 <code>-c<\/code> 사이에도 한 칸 띄우기가 필요합니다.","prompt":"claude -c","tip":"대화는 폴더별로 저장됩니다. <code>card-game&gt;<\/code> 안에서 실행해야 지난 대화가 보입니다.","g":"d1"},{"ch":"06장","kind":"요청문","title":"12장 게임을 13단계로 확장하기","desc":"말 한 번으로 판을 키웁니다. 첫 줄의 <b>“고치기 전에 원본을 남겨 둬”<\/b>가 오늘의 안전벨트입니다.","prompt":"index.html 게임을 아래 규칙으로 업그레이드해 줘. 고치기 전에 지금 파일은 index_원본.html로 복사해서 남겨 둬.\n\n[게임 규칙]\n1. 1단계는 카드 12장으로 시작하고, 단계를 깰 때마다 카드가 (4)장씩 늘어나서 마지막 단계는 60장이 되게 해 줘.\n2. 카드 그림은 (내가 좋아하는 것 — 예: 귤, 바다, 말, 유채꽃 — 을 떠올리게 하는 이모지)로 해 줘. 60장이 되어도 그림이 겹치지 않게, 모자라면 비슷한 분위기의 그림을 더 준비해 줘.\n3. 카드를 누르면 (3D로 부드럽게 뒤집히게) 해 줘.\n4. 두 장이 같으면 (반짝이며) 열린 채로 두고, 다르면 (0.8)초 뒤 다시 뒤집어 줘.\n5. 위쪽에 단계, 시도 횟수, 경과 시간을 보여 줘.\n6. 단계를 깨면 (폭죽) 효과와 함께 기록을 보여 주고, '다음 단계' 버튼으로 넘어가게 해 줘. 마지막 단계를 깨면 '처음부터 다시' 버튼을 보여 줘.\n\n[화면 스타일]\n7. 전체 분위기는 (밝고 귀여운 파스텔톤)으로 해 줘.\n8. 카드가 많아져도 화면 안에 다 보이도록 카드 크기와 줄 수를 자동으로 맞추고, 휴대폰에서도 깨지지 않게 해 줘.","tip":"끝나면 브라우저에서 <code>F5<\/code>(맥은 <code>Command + R<\/code>). 위쪽에 단계·시도·시간이 나란히 보이면 성공.","g":"d1"},{"ch":"06장","kind":"요청문","title":"파일이 너무 클 때, 부분만 고치기","desc":"“파일이 커서 다 읽을 수 없다”는 답이 나올 때 씁니다. 전체를 다시 쓰지 않게 막아 토큰도 아낍니다.","prompt":"index.html에서 단계와 카드 수 부분만 찾아서 고쳐 줘. 전체를 다시 쓰지는 마.","tip":"","g":"d1"},{"ch":"06장","kind":"요청문","title":"카드 뒷면 색 바꾸기","desc":"가장 단순한 말로 고치기. 괄호 안만 내 취향으로 바꿉니다.","prompt":"index.html 게임에서 (카드 뒷면 색)을 (하늘색)으로 바꿔 줘.","tip":"","g":"d1"},{"ch":"06장","kind":"요청문","title":"3단계부터 60초 제한 시간 추가","desc":"게임 규칙 하나를 더할 때도 말 한 줄이면 됩니다.","prompt":"(3)단계부터 (60초 제한 시간)을 추가하고, 시간이 다 되면 (다시 도전) 창을 띄워 줘.","tip":"","g":"d1"},{"ch":"06장","kind":"요청문","title":"뒤집기 소리와 정답 소리 넣기","desc":"효과음은 파일을 구하지 않고 코드로 만들게 합니다.","prompt":"카드를 뒤집을 때 (톡) 소리, 짝을 맞추면 (띵동) 소리가 나게 해 줘.","tip":"","g":"d1"},{"ch":"06장","kind":"요청문","title":"최고 기록 저장하기","desc":"새로고침해도 기록이 남게 만듭니다.","prompt":"최고 기록을 저장해서 (단계별로) 보여 주고, 새로고침해도 (남아 있게) 해 줘.","tip":"","g":"d1"},{"ch":"06장","kind":"요청문","title":"하얀 화면이 됐을 때 되돌리기","desc":"고치다가 게임이 안 열리면 당황하지 말고 이 한 문장. 백업이 있으면 되돌릴 수 있습니다.","prompt":"게임이 하얀 화면만 나와. 브라우저 개발자 도구의 오류를 확인하고 고쳐 줘. 안 되면 index_원본.html로 되돌려 줘.","tip":"","g":"d1"},{"ch":"06장","kind":"요청문","title":"폴더에 생긴 파일 확인하기","desc":"<code>index<\/code>가 안 보이거나 이름이 다를 때 물어봅니다. 파일 이름을 몰라도 클로드가 폴더를 직접 봅니다.","prompt":"이 폴더에 어떤 파일이 생겼어?","tip":"<code>index.html<\/code>이 아니면 “파일 이름을 index.html로 바꿔 줘”라고 이어서 말하면 됩니다.","g":"d1"},{"ch":"07장","kind":"요청문","title":"내 브랜드로 소개 페이지 만들기","desc":"Color Hunt에서 고른 색 네 개와 내 정보를 넣습니다. 이 페이지가 3일 동안 만드는 모든 것의 진열장이 됩니다.","prompt":"너는 웹 디자이너야. 이 폴더에 나를 소개하는 브랜딩 페이지를 index.html 파일 하나로 만들어 줘.\n\n[나에 대한 정보]\n- 이름: (내 이름 또는 닉네임)\n- 한 줄 소개: (예: 제주에서 AI로 재미있는 것을 만드는 청년)\n- 관심 분야 3가지: (예: AI, 여행, 사진)\n- 앞으로 하고 싶은 일: (예: 사람들에게 도움이 되는 앱 만들기)\n- 연락처: (예: 인스타그램 아이디)\n\n[페이지 구성]\n1. 첫 화면에 이름과 한 줄 소개를 크게 보여 줘.\n2. 나를 소개하는 짧은 글을 내 정보로 자연스럽게 써 줘.\n3. 관심 분야를 카드 3개로 보여 줘.\n4. '내가 만든 것' 칸을 만들고, 지금은 비워 두되 나중에 게임, 영상, 카드뉴스를 넣을 자리 3개를 준비해 줘.\n5. 맨 아래에 연락처를 보여 줘.\n\n[디자인]\n- 색: (Color Hunt에서 고른 색 번호 4개)\n- 분위기: (예: 깔끔하고 따뜻한)\n- 휴대폰에서도 깨지지 않게 해 줘.","tip":"이 페이지는 8장에서 인터넷에 공개됩니다. 전화번호·집 주소·아이 얼굴은 넣지 마세요. 공개를 전제로 만든 연락처만.","g":"d1"},{"ch":"07장","kind":"요청문","title":"프로필 자리에 내 사진 넣기","desc":"사진 파일을 <code>my-page<\/code> 폴더 안에 넣고 이렇게 말합니다. 파일 이름을 몰라도 폴더를 보고 찾아냅니다.","prompt":"이 폴더에 넣은 사진을 프로필 사진 자리에 넣어 줘. 글자 동그라미 대신 사진이 동그랗게 보이게 해 줘.","tip":"사진이 안 보이면 ① 폴더 안에 있는지 ② <code>F5<\/code>를 눌렀는지 ③ 파일 이름에 한글이 들어갔는지 확인하세요.","g":"d1"},{"ch":"07장","kind":"요청문","title":"영어로 답할 때 한국어로 돌리기","desc":"대화가 길어지면 클로드가 영어로 답할 때가 있습니다. 성격이 아니라 설정의 문제입니다.","prompt":"앞으로는 한국어로 답해 줘.","tip":"그래도 돌아가면 “이 폴더에서 앞으로 항상 한국어로 답하도록 CLAUDE.md에 적어 둬”라고 말하세요.","g":"d1"},{"ch":"07장","kind":"요청문","title":"영어 문장의 뜻 묻기","desc":"화면에 뜬 영어가 두려울 때 그대로 물어보면 됩니다. AI 시대의 가장 편한 영어 사전입니다.","prompt":"방금 그 영어 문장이 무슨 뜻이야? 초보자에게 설명하듯이 알려 줘.","tip":"","g":"d1"},{"ch":"07장","kind":"요청문","title":"사진이 누워 보일 때 바로잡기","desc":"세로 사진이 옆으로 눕거나 얼굴이 가장자리에 걸릴 때.","prompt":"프로필 사진이 옆으로 누워 보여. 사진 방향을 바로잡고, 얼굴이 동그라미 가운데에 오게 해 줘.","tip":"","g":"d1"},{"ch":"07장","kind":"요청문","title":"말로 고치기 3단 공식 — 어디를·어떻게·조건","desc":"3일 내내 쓰는 공식입니다. <b>어디를<\/b>(‘내가 만든 것’ 카드 3개), <b>어떻게<\/b>(크기를 똑같이), <b>조건<\/b>(영상은 잘리지 않게)을 한 문장에 담았습니다.","prompt":"'내가 만든 것'의 카드 3개 크기를 똑같이 맞춰 줘. 위쪽 미리보기 칸은 3개 모두 같은 높이로 하고, 세로 영상은 잘리지 않게 칸 안에 가운데 맞춰서 넣어 줘.","tip":"“예쁘게 해 줘”는 결과가 들쭉날쭉합니다. 위치·동작·조건을 숫자와 이름으로 말하세요.","g":"d1"},{"ch":"07장","kind":"요청문","title":"방금 고친 것만 되돌리기","desc":"한 곳을 고쳤는데 다른 곳까지 망가졌을 때, 통째로 되돌리지 않고 최소 범위로 되돌립니다.","prompt":"방금 고친 것만 되돌려 줘. 다른 부분은 건드리지 마.","tip":"","g":"d1"},{"ch":"07장","kind":"요청문","title":"큰 수정 전에 원본 남겨 두기","desc":"깃 없이 세이브 포인트를 만드는 방법입니다. 페이지를 크게 고치기 전에 꼭 한 줄.","prompt":"고치기 전에 지금 파일을 index_원본2.html로 복사해 둬.","tip":"","g":"d1"},{"ch":"08장","kind":"요청문","title":"움직이는 효과 하나 넣기","desc":"animata.design이나 reactbits.dev에서 마음에 드는 효과의 <b>주소만<\/b> 복사해 넣으면 됩니다. 어디에 넣을지도 클로드가 판단합니다.","prompt":"(효과 사이트 링크) 나 이 효과 적용하고 싶어. 근데 어디에 적용해야 할지 모르겠어. 잘 분석해서 적용하면 괜찮을 만한 곳에 적용하고 그 이유를 알려 줘. 설치 없이 index.html 안에서 비슷하게 만들어 줘.","tip":"마지막 “설치 없이”가 중요합니다. 없으면 클로드가 뭔가를 설치하려 듭니다.","g":"d1"},{"ch":"08장","kind":"요청문","title":"효과 링크를 클로드가 못 열 때","desc":"외부 접속을 막아 둔 사이트라면, 링크 대신 느낌을 말로 설명합니다.","prompt":"링크는 못 열지만, 이런 느낌이야: (효과 이름). 비슷한 움직임을 설치 없이 index.html 안에서 직접 만들어 줘.","tip":"","g":"d1"},{"ch":"08장","kind":"요청문","title":"효과가 글자를 가릴 때","desc":"화려함보다 읽히는 것이 먼저입니다. 움직임은 절반으로, 효과는 배경 뒤로.","prompt":"배경 효과의 움직임을 절반으로 줄이고, 글씨가 항상 잘 읽히도록 효과는 배경 뒤쪽에만 보이게 해 줘.","tip":"","g":"d1"},{"ch":"08장","kind":"요청문","title":"6장 게임을 내 페이지에 넣기","desc":"‘내가 만든 것’ 첫 칸에 게임을 넣습니다. 마지막 문장이 핵심 — 배포할 폴더 안으로 게임 파일을 복사해야 합니다.","prompt":"바탕화면 (card-game) 폴더의 게임을 이 페이지의 '내가 만든 것' 첫 번째 칸에 넣어서, 누르면 바로 플레이할 수 있게 해 줘. 게임 파일은 이 폴더로 복사해 줘.","tip":"게임 칸을 눌러도 아무 일이 없으면 경로 문제입니다. 아래 카드를 이어서 쓰세요.","g":"d1"},{"ch":"08장","kind":"요청문","title":"게임 칸이 안 열릴 때 — 상대 경로로","desc":"페이지와 게임이 같은 폴더에 있으면 상대 경로로 불러야 합니다.","prompt":"게임 파일이 my-page 폴더 안에 있는지 확인하고, 경로를 상대 경로로 고쳐 줘. index.html을 같은 폴더에서 열어도 게임이 뜨게 해 줘.","tip":"","g":"d1"},{"ch":"08장","kind":"요청문","title":"휴대폰에서 글씨가 겹칠 때","desc":"배포한 뒤 휴대폰으로 열어 보고, 작은 화면 기준으로 여백과 글씨를 다시 잡습니다.","prompt":"휴대폰 화면에서 확인해 보니 글씨가 겹치고 사진이 잘려. 휴대폰 기준으로 여백과 글씨 크기를 다시 잡아 줘.","tip":"","g":"d1"},{"ch":"08장","kind":"요청문","title":"첫 화면 제목 줄바꿈 다듬기","desc":"제목이 어색하게 끊길 때 줄바꿈만 손봅니다.","prompt":"첫 화면 큰 제목을 (두 줄로) 자연스럽게 끊어 줘.","tip":"","g":"d1"},{"ch":"08장","kind":"명령어","title":"사용량 경고가 뜨면 가벼운 모델로","desc":"주황색 사용량 경고가 보이면 소넷으로 바꿉니다. 1일차 실습은 소넷으로 충분합니다.","prompt":"/model sonnet","tip":"","g":"d1"},{"ch":"09장","kind":"명령어","title":"맥에 홈브루(Homebrew) 설치","desc":"맥에서 <code>brew<\/code>가 없다고 나올 때 먼저 설치합니다. 설치 뒤 안내되는 <code>echo<\/code> 두 줄도 그대로 붙여넣어야 <code>brew<\/code>가 인식됩니다.","prompt":"/bin/bash -c \"$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)\"","tip":"중간에 맥 로그인 암호를 물을 수 있습니다. 화면에 글자가 보이지 않아도 입력되고 있습니다.","g":"d2"},{"ch":"09장","kind":"명령어","title":"오늘의 작업 폴더 만들기","desc":"<code>mkdir<\/code>은 폴더를 만들라는 뜻입니다. 요리로 치면 도마를 놓을 자리를 정하는 일입니다.","prompt":"mkdir C:\\claude-class\\day2-motion","tip":"맥은 <code>mkdir -p ~/claude-class/day2-motion<\/code>처럼 홈 폴더 기준으로 만듭니다.","g":"d2"},{"ch":"09장","kind":"명령어","title":"작업 폴더로 들어가기","desc":"클로드는 <b>폴더 안에서<\/b> 불러야 그 폴더의 파일만 다룹니다. 설치 직후라면 창을 닫았다 새로 연 뒤 실행하세요.","prompt":"cd C:\\claude-class\\day2-motion","tip":"“그런 경로가 없다”가 나오면 <code>dir C:\\claude-class<\/code>로 폴더 이름을 눈으로 확인하세요.","g":"d2"},{"ch":"09장","kind":"요청문","title":"준비물이 있는지 먼저 확인만 시키기","desc":"확인과 설치를 한 번에 시키면 클로드가 마음대로 여러 가지를 깝니다. <b>먼저 보고, 다음에 설치<\/b>합니다.","prompt":"영상 만들 준비를 하려고 해. 아직 아무것도 설치하지는 마.\n이 컴퓨터에 Node.js, FFmpeg, Git이 설치되어 있는지 확인하고, 버전과 함께 표로 정리해 줘.\n없는 프로그램은 어떤 일을 하는지 한 줄로 알려 줘.","tip":"표에 ❌가 보여도 괜찮습니다. 다음 카드로 설치를 맡기면 됩니다.","g":"d2"},{"ch":"09장","kind":"요청문","title":"막힐 때 클로드에게 바로 물어보기","desc":"빨간 오류가 나면 오류 문장을 복사해 클로드 코드 입력줄에 붙여넣고 이렇게 말합니다. 클로드는 내 컴퓨터에서 무슨 일이 일어났는지 이미 보고 있습니다.","prompt":"이 오류를 해결해 줘.","tip":"긴 오류 전체를 옮길 필요 없습니다. 첫 세 줄에 원인이 들어 있습니다.","g":"d2"},{"ch":"09장","kind":"요청문","title":"없는 프로그램 설치까지 맡기기 (윈도우)","desc":"확인 질문이 나오면 <b>1. Yes<\/b>를 고릅니다. 2번은 “앞으로 묻지 마”라서 허락 범위가 넓어집니다.","prompt":"이 컴퓨터에 없는 프로그램을 설치해 줘. 설치가 끝나면 다시 확인해서 표로 보여 줘.","tip":"설치 뒤 “인식되지 않습니다”의 90%는 옛 창 문제입니다. 창을 모두 닫고 새로 열어 <code>node --version<\/code>, <code>ffmpeg -version<\/code>, <code>git --version<\/code>으로 확인.","g":"d2"},{"ch":"09장","kind":"요청문","title":"없는 프로그램 설치까지 맡기기 (맥)","desc":"맥은 홈브루를 통해 설치하게 합니다.","prompt":"이 컴퓨터에 없는 프로그램을 Homebrew로 설치해 줘. 설치가 끝나면 다시 확인해서 표로 보여 줘.","tip":"","g":"d2"},{"ch":"09장","kind":"명령어","title":"영상 오븐 등록하기","desc":"HyperFrames 플러그인을 받아 올 가게를 등록합니다. 이 두 줄은 각각 따로 붙여넣고 엔터를 누릅니다.","prompt":"claude plugin marketplace add heygen-com/hyperframes","tip":"HeyGen 가입 창이 떠도 <b>가입하지 않습니다<\/b>. 내 컴퓨터에서 mp4를 굽는 일은 계정도 결제도 필요 없습니다.","g":"d2"},{"ch":"09장","kind":"명령어","title":"영상 오븐 설치하기","desc":"실제 부품 설치입니다. <code>Successfully installed plugin<\/code>이 보이면 성공입니다.","prompt":"claude plugin install hyperframes@hyperframes","tip":"가장 흔한 실수는 마지막 <code>s<\/code>가 빠지는 것. <code>hyperframe<\/code>(×) → <code>hyperframes<\/code>(○).","g":"d2"},{"ch":"09장","kind":"명령어","title":"플러그인이 들어갔는지 확인","desc":"클로드 코드 입력줄에서 <code>/plugin<\/code>을 열고 <code>Installed<\/code> 탭을 봅니다. <b>hyperframes · 9 skills<\/b>가 보이면 성공입니다.","prompt":"/plugin","tip":"설치 뒤에는 클로드 코드를 나갔다(<code>/exit<\/code>) 다시 시작해야 인식되는 경우가 있습니다.","g":"d2"},{"ch":"09장","kind":"요청문","title":"HyperFrames 프로젝트 시작하기","desc":"오븐에 작업대를 차립니다. 마지막 줄은 버전을 묻고 멈추는 일을 미리 막는 문장입니다.","prompt":"이 폴더를 HyperFrames 프로젝트로 시작해 줘.\n만들어진 파일과 폴더가 각각 무슨 역할인지 한 줄씩 표로 설명해 줘.\n플러그인과 npm 버전이 다르면 npm에 있는 최신 버전으로 시작해 줘.","tip":"파일 읽기·폴더 확인·프로젝트 만들기 질문은 모두 <b>1. Yes<\/b>. 파일 읽기의 2번은 “이번 대화 동안 계속”이라 범위가 넓습니다.","g":"d2"},{"ch":"09장","kind":"요청문","title":"버전을 물으며 멈출 때","desc":"플러그인 버전과 npm 최신 버전이 달라 질문이 나오면 이 한 줄로 정리합니다.","prompt":"npm에 있는 버전 번호로 지금 시작해 줘.","tip":"책에 적힌 숫자보다 <b>내 화면에 나온 숫자<\/b>가 맞습니다.","g":"d2"},{"ch":"09장","kind":"명령어","title":"CLAUDE.md를 메모장으로 열기","desc":"맨 앞의 <code>!<\/code>는 컴퓨터 명령을 직접 실행하라는 표시입니다. 맥은 <code>! open -e CLAUDE.md<\/code>.","prompt":"! notepad CLAUDE.md","tip":"","g":"d2"},{"ch":"10장","kind":"요청문","title":"내가 요청하지 않은 다운로드일 때","desc":"<code>curl<\/code>·<code>Invoke-WebRequest<\/code> 허락 질문이 뜨면, 내가 부탁한 일인지 먼저 확인합니다. 아니라면 No를 누르고 이유를 묻습니다.","prompt":"이 다운로드가 왜 필요한지 설명해 줘. 꼭 필요하면 무엇을 받는지 먼저 알려 줘.","tip":"삭제 명령(<code>rm<\/code>, <code>del<\/code>)은 반드시 No. 영상 작업 명령(<code>snapshot<\/code>, <code>render<\/code>, <code>lint<\/code>, <code>check<\/code>)은 1번.","g":"d2"},{"ch":"10장","kind":"요청문","title":"Esc로 멈춘 뒤 이어가기","desc":"<code>Esc<\/code>는 취소가 아니라 “잠깐”입니다. 클로드가 “대신 뭘 할까요?”라고 물으면 하고 싶은 말을 이어서 합니다.","prompt":"아까 요청한 대로 계속해 줘.","tip":"<code>Esc<\/code>를 두 번 누르면 되감기 창이 열립니다. 목록은 고르지 말고 <code>Esc<\/code>로 닫으세요.","g":"d2"},{"ch":"11장","kind":"양식","title":"내 재료를 메모장에 적어 두는 양식","desc":"1일차 브랜딩 페이지에서 확인한 이름·키워드·한 줄 소개·색·글꼴을 적어 둡니다. 오늘 이 창과 클로드 창을 몇 번 오갑니다.","prompt":"이름: (곽도연)\n키워드: (AI 교육, 디지털 배움, 제주)\n한 줄 소개: (누구나 AI를 쉽게 쓰도록 돕는 강사)\n색 3가지: ( )\n글꼴: ( )","tip":"웹페이지에서 복사하면 서식이 따라옵니다. 윈도우 메모장은 <code>Ctrl+Shift+V<\/code>, 맥 텍스트 편집기는 <code>Shift+Cmd+T<\/code>로 글자만 남기세요.","g":"d2"},{"ch":"11장","kind":"요청문","title":"내 페이지의 색과 글꼴 알아내기","desc":"“크림색”은 수십 가지입니다. 클로드가 페이지 코드를 읽고 정확한 색 코드와 글꼴 이름을 알려 줍니다.","prompt":"(https://내주소.netlify.app) 페이지를 읽고, 이 페이지에서 쓴 색 3가지(색 이름과 색 코드)와 글꼴 이름을 표로 알려 줘.\n파일은 만들거나 고치지 마.","tip":"마지막 줄 “파일은 만들거나 고치지 마”가 없으면 페이지를 고치려 듭니다. 지금은 보기만 합니다.","g":"d2"},{"ch":"11장","kind":"요청문","title":"규칙 없이 before 영상 만들기","desc":"나중에 비교할 ‘전’입니다. <b>renders 폴더에 before.mp4<\/b>로 이름을 정해 저장하게 합니다.","prompt":"나를 소개하는 10초 모션영상을 만들어 줘.\n이름은 (곽도연), 키워드는 (AI 교육, 디지털 배움, 제주), 한 줄 소개는 \"(누구나 AI를 쉽게 쓰도록 돕는 강사)\"야.\nrenders 폴더에 before.mp4로 저장해 줘.","tip":"“새 파일로 저장해 줘”는 오늘의 안전벨트입니다. 원본이 덮어써질 걱정이 없습니다.","g":"d2"},{"ch":"11장","kind":"양식","title":"내 브랜드 제작 규칙 9줄","desc":"색·글꼴은 1일차 페이지에서 쓴 것으로 바꿉니다. 규칙은 “예쁘게”가 아니라 <b>숫자와 이름<\/b>으로 씁니다.","prompt":"- 답변: 항상 한국어로 답하기\n- 화면: 1920×1080, 30fps, 길이 10초, 장면 3개\n- 색: (배경 크림색, 글자 진한 회색, 강조 코랄 핑크). 이 세 가지만 사용\n- 글꼴: (assets/fonts의 프리텐다드)만 사용\n- 사진: 첫 장면에 assets/images/profile.jpg를 둥글게 잘라서 넣기\n- 글자는 한 장면에서 1.5초 이상 보이게 하기\n- 화면 가장자리 10% 안쪽에는 글자를 두지 않기\n- 모든 장면에 같은 전환 효과를 쓰지 않기\n- 완성하면 renders 폴더에 mp4로 저장하기","tip":"가장자리 10%는 TV·휴대폰에서 잘리는 <b>안전 영역<\/b>입니다. 글자를 끝까지 밀면 다른 기기에서 잘립니다.","g":"d2"},{"ch":"11장","kind":"요청문","title":"규칙을 CLAUDE.md에 저장하기","desc":"첫 문장이 핵심입니다. 원래 있던 안내문을 지우지 말고 <b>아래에 덧붙이게<\/b> 합니다.","prompt":"CLAUDE.md에 원래 있던 내용은 지우지 말고, 맨 아래에 '내 브랜드 제작 규칙'이라는 제목으로 아래 내용을 추가해 줘.\n- 답변: 항상 한국어로 답하기\n- 화면: 1920×1080, 30fps, 길이 10초, 장면 3개\n- 색: (배경 크림색, 글자 진한 회색, 강조 코랄 핑크). 이 세 가지만 사용\n- 글꼴: (assets/fonts의 프리텐다드)만 사용\n- 사진: 첫 장면에 assets/images/profile.jpg를 둥글게 잘라서 넣기\n- 글자는 한 장면에서 1.5초 이상 보이게 하기\n- 화면 가장자리 10% 안쪽에는 글자를 두지 않기\n- 모든 장면에 같은 전환 효과를 쓰지 않기\n- 완성하면 renders 폴더에 mp4로 저장하기","tip":"“원래 내용은 지우지 말고”가 없으면 기본 안내문을 싹 지울 수 있습니다. 그 파일에는 영상 제작에 필요한 안내가 들어 있습니다.","g":"d2"},{"ch":"11장","kind":"명령어","title":"맥에서 CLAUDE.md 열기","desc":"맥은 텍스트 편집기로 엽니다. 앞의 <code>!<\/code>는 컴퓨터 명령을 직접 실행하라는 표시입니다.","prompt":"! open -e CLAUDE.md","tip":"","g":"d2"},{"ch":"11장","kind":"명령어","title":"대화만 비우기","desc":"규칙은 파일이라 남고, 대화만 비웁니다. before의 기억이 남아 있으면 공정한 비교가 되지 않습니다.","prompt":"/clear","tip":"사용량도 아낍니다. 끝난 일은 비워 주는 것이 서로에게 좋습니다.","g":"d2"},{"ch":"11장","kind":"요청문","title":"같은 요청, 이번엔 after 영상","desc":"before와 똑같은 문장에서 파일 이름만 <code>after.mp4<\/code>로 바꿉니다. 두 영상의 차이가 곧 규칙의 효과입니다.","prompt":"나를 소개하는 10초 모션영상을 만들어 줘.\n이름은 (곽도연), 키워드는 (AI 교육, 디지털 배움, 제주), 한 줄 소개는 \"(누구나 AI를 쉽게 쓰도록 돕는 강사)\"야.\nrenders 폴더에 after.mp4로 저장해 줘.","tip":"<code>/clear<\/code>를 했는지, 규칙이 정말 저장되었는지, before를 규칙 없이 만들었는지 — 셋 중 하나가 어긋나면 비교가 무의미해집니다.","g":"d2"},{"ch":"11장","kind":"요청문","title":"“Python이 없다”고 할 때","desc":"사진 크기를 확인하려고 Python을 찾을 때 나옵니다. 설치하지 않아도 됩니다. 질문에는 1번 Yes.","prompt":"Python을 설치하지 않고 할 수 있는 방법으로 해 줘. 사진 크기는 다른 방법으로 확인해 줘.","tip":"2번(Python 계속 허용)은 누르지 마세요. Python이 없는 컴퓨터에서는 쓸모가 없습니다.","g":"d2"},{"ch":"11장","kind":"요청문","title":"10초·3장면으로 못 박기","desc":"규칙을 저장했는데도 3초나 20초로 나올 때, 화면 규칙을 다시 확인하게 합니다.","prompt":"길이는 정확히 10초, 장면은 3개로 맞춰 줘. CLAUDE.md의 화면 규칙을 다시 확인하고 만들어 줘.","tip":"","g":"d2"},{"ch":"11장","kind":"요청문","title":"파일 만들기 질문에 실수로 No를 눌렀을 때","desc":"클로드가 “그럼 어떻게 할까요?”라고 물을 때 이어서 말합니다.","prompt":"아까 요청한 영상을 계속 만들어 줘. 파일을 만들어도 돼.","tip":"","g":"d2"},{"ch":"11장","kind":"요청문","title":"규칙 한 줄 고치기 — 강조 색","desc":"규칙을 잘못 적었을 때 메모장에서 직접 고쳐도 되지만, 말로 부탁하면 다른 규칙은 건드리지 않습니다.","prompt":"CLAUDE.md의 '색' 규칙에서 강조 색을 (연한 하늘색)으로 바꿔 줘. 다른 규칙은 그대로 둬.","tip":"규칙을 고친 뒤에는 영상을 <b>다시 만들어야<\/b> 반영됩니다. 이미 만든 영상은 그대로 남습니다.","g":"d2"},{"ch":"12장","kind":"요청문","title":"10초 영상에 BGM과 효과음 입히기","desc":"음원은 내려받지 말고 코드로 직접 만들게 합니다. 저작권 걱정이 0이 되고 길이도 정확해집니다.","prompt":"after 영상에 배경음악과 효과음을 넣어 줘.\n- 배경음악: (코드로 직접 만든 밝고 차분한 음악). 10초에 맞추고 끝은 서서히 작아지게\n- 효과음: (사진이 나올 때, 키워드가 하나씩 나올 때, 장면이 바뀔 때) 짧게\n- 인터넷에서 음원을 내려받지 말고 직접 만들어 줘\n- 영상 내용은 그대로 두고, renders 폴더에 (after-sound.mp4)로 새로 저장해 줘","tip":"효과음은 많을수록 좋은 게 아닙니다. 10초 영상에 딱 세 군데면 충분합니다.","g":"d2"},{"ch":"12장","kind":"요청문","title":"음악 분위기를 정할 때","desc":"“좋은 음악”은 너무 막연합니다. 쓰일 자리를 떠올리고 두 단어로 말합니다.","prompt":"밝고 차분한 음악으로 해 줘. 너무 빠르지 않게, 사람이 말소리를 얹어도 방해되지 않을 정도로.","tip":"“말소리를 얹어도 방해되지 않을 정도”는 배경음악의 정석입니다. 나중에 내 목소리를 넣을 수도 있으니까요.","g":"d2"},{"ch":"12장","kind":"요청문","title":"소리를 만드는 명령에서 오류가 났을 때","desc":"<code>node<\/code>나 <code>ffmpeg<\/code>에서 빨간 오류가 나면, 원인을 확인하고 다른 방법으로 만들게 합니다.","prompt":"소리를 만드는 명령에서 오류가 났어. 오류를 확인하고 다른 방법으로 소리를 만들어 줘.","tip":"그래도 안 되면 소리를 빼고 완성해도 됩니다. 소리는 마지막에 얹는 장식이지 영상의 뼈대가 아닙니다.","g":"d2"},{"ch":"12장","kind":"요청문","title":"소리 크기 조정하기","desc":"점검에서 “너무 크다”고 나오거나, 내 귀에 크게 들릴 때. 숫자를 몰라도 “조금 작게”면 충분합니다.","prompt":"배경음악을 지금보다 조금 작게(-21 LUFS 근처) 맞추고, 효과음은 그대로 둬 줘.","tip":"유튜브 기준은 대략 -14 LUFS, 소개 영상은 -19 LUFS 정도가 편안합니다.","g":"d2"},{"ch":"12장","kind":"요청문","title":"음악이 10초에서 뚝 끊길 때","desc":"페이드아웃이 빠졌을 때 새 파일로 다시 만듭니다.","prompt":"마지막 1~2초 동안 배경음악이 서서히 작아지도록(페이드아웃) 다시 만들어 줘. 영상 내용은 그대로 두고 새 파일로 저장해 줘.","tip":"","g":"d2"},{"ch":"13장","kind":"명령어","title":"모델 바꾸기","desc":"가벼운 작업에는 가벼운 모델. 목록에서 <b>Sonnet<\/b>을 고르고, 이번만 바꾸려면 <code>s<\/code> 키를 누릅니다.","prompt":"/model","tip":"<code>/<\/code>가 <code>₩<\/code>로 들어가면 명령이 아닙니다. 영문 자판으로 바꾸고 다시 입력하세요.","g":"d2"},{"ch":"13장","kind":"요청문","title":"디자인 스킬로 영상 다듬기 — final.mp4","desc":"<code>frontend-design<\/code> 스킬로 글자 위계·여백·움직임을 정돈합니다. 규칙을 지키게 하는 두 줄이 중요합니다.","prompt":"frontend-design 스킬을 써서 after 영상의 디자인을 다듬어 줘.\n- (글자 크기와 굵기에 위계를 주고, 장면별 여백과 정렬을 정돈해 줘)\n- (움직임이 자연스럽도록 속도와 타이밍을 다듬어 줘)\n- CLAUDE.md의 제작 규칙은 그대로 지켜 줘\n- 영상 내용과 사진은 바꾸지 말고, renders 폴더에 (final.mp4)로 새로 저장해 줘","tip":"“규칙은 그대로”가 없으면 스킬이 더 예쁘게 만들려고 색·글꼴을 바꿀 수 있습니다.","g":"d2"},{"ch":"13장","kind":"요청문","title":"렌더가 메모리 부족으로 실패할 때","desc":"브라우저 탭과 다른 프로그램을 닫고, 그래도 안 되면 미리보기용으로 해상도를 낮춥니다.","prompt":"메모리가 부족하다고 해. 이번에는 1280×720으로 렌더해 줘. 규칙의 최종 버전은 1920×1080으로 따로 남겨 줘.","tip":"","g":"d2"},{"ch":"13장","kind":"요청문","title":"이름 글자만 1.3배 크게","desc":"고칠 곳 하나 + 원본 유지. 규칙과 부딪히면 클로드가 먼저 알려 줍니다.","prompt":"이름 글자를 (1.3배) 크게 해 줘.\n원본은 그대로 두고 새 파일로 저장해 줘.","tip":"“가장자리 10% 규칙 때문에 안 됩니다”라는 답이 오면 오히려 잘한 것입니다. 규칙이 내 요청보다 먼저 지켜진 것입니다.","g":"d2"},{"ch":"13장","kind":"요청문","title":"규칙을 깨지 않으면서 원하는 것 얻기","desc":"1.3배가 안전 영역을 넘는다면, 크기를 조금 줄이고 위치를 옮기는 방법을 함께 말합니다.","prompt":"그럼 이름을 1.2배로 키우고, 글자 묶음을 왼쪽으로 옮겨서 안전 영역 안에 들어오게 해 줘.\n나머지는 그대로 두고 새 파일로 저장해 줘.","tip":"","g":"d2"},{"ch":"13장","kind":"요청문","title":"일부만 고치기 공식 — 하나·나머지·새 이름","desc":"오늘 가장 많이 쓰는 문장. <b>고칠 곳 하나<\/b>, <b>나머지는 그대로<\/b>, <b>새 파일 이름<\/b> 세 부분입니다.","prompt":"(이름)을 (1.3배) 크게 하고, (글자 묶음)을 (왼쪽)으로 옮겨서 안전 영역 안에 들어오게 해 줘.\n나머지는 그대로 두고, renders 폴더에 (final-edit3.mp4)로 새로 저장해 줘.","tip":"“나머지는 그대로”가 없으면 클로드가 “이왕 고치는 김에” 다른 곳도 정리합니다. 그러면 무엇이 효과였는지 알 수 없습니다.","g":"d2"},{"ch":"13장","kind":"요청문","title":"규칙을 어기고 만들어 버렸을 때","desc":"클로드가 “지켰다”고 해도 영상 가장자리에 글자가 붙어 있으면 지켜지지 않은 것입니다. 다시 확인시킵니다.","prompt":"CLAUDE.md의 규칙을 확인해 줘. 가장자리 10% 규칙이 지켜졌는지 영상에서 확인하고, 어겼으면 규칙에 맞게 다시 만들어 줘.","tip":"","g":"d2"},{"ch":"14장","kind":"명령어","title":"사용량 확인하기","desc":"지금 세션의 사용량과 한도를 봅니다. 영상을 여러 개 만들 때는 한 시간에 한 번쯤 확인하는 습관을 권합니다.","prompt":"/usage","tip":"숫자가 안 나오면 claude.ai의 <b>설정 → 사용량<\/b>에서 확인하세요.","g":"d2"},{"ch":"14장","kind":"요청문","title":"고칠 곳을 모아서 한 번에 말하기","desc":"세 번에 나눠 말하면 클로드가 매번 대화 전체를 다시 읽습니다. 모아서 한 번에, 나머지는 그대로.","prompt":"이름을 1.3배 크게, 키워드 사이 간격을 조금 넓게, 마지막 장면 글자를 왼쪽으로. 나머지는 그대로, final-edit4.mp4로 저장해 줘.","tip":"“안 돼요 → 다시 → 또 다시”는 가장 비싼 방법입니다. 무엇이 문제인지 말하세요.","g":"d2"},{"ch":"14장","kind":"요청문","title":"영어로 답할 때 규칙을 다시 상기시키기","desc":"<code>CLAUDE.md<\/code>에 이미 “항상 한국어”를 넣었다면, 규칙을 확인하게 한 번만 말합니다.","prompt":"CLAUDE.md의 규칙대로 항상 한국어로 답해 줘.","tip":"","g":"d2"},{"ch":"14장","kind":"양식","title":"내 규칙에 한 줄 더해 보기","desc":"2일차의 마지막 연습. 규칙 한 줄을 넣고 <code>/clear<\/code> 후 다시 만들면, 그 한 줄이 어디에 반영되는지 눈으로 볼 수 있습니다.","prompt":"- 마지막 장면에는 내 이름과 함께 연락처 한 줄을 넣기","tip":"이 연습이 3일차의 준비 운동입니다. 규칙 → 결과의 관계를 손으로 익힙니다.","g":"d2"},{"ch":"14장","kind":"요청문","title":"카톡으로 보내기 좋게 가볍게","desc":"10초 영상은 보통 몇 MB입니다. 수백 MB라면 해상도가 아주 높게 잡힌 것이니 사본을 만듭니다.","prompt":"final 영상을 카톡으로 보내기 좋게 조금 가볍게(용량을 줄여서) mp4로 하나 더 만들어 줘.","tip":"","g":"d2"},{"ch":"14장","kind":"요청문","title":"완성된 mp4가 어디 있는지 묻기","desc":"<code>renders<\/code> 폴더가 안 보이거나 파일을 못 찾겠을 때. 클로드가 정확한 경로를 알려 줍니다.","prompt":"완성된 mp4 파일이 어디에 있어?","tip":"작업 폴더는 <b>공장<\/b>입니다. 완성품만 바탕화면에 한 부 복사하고, 공장은 지우지 마세요.","g":"d2"},{"ch":"15장","kind":"요청문","title":"내 브랜드 명함(CLAUDE.md) 만들기","desc":"브랜딩 페이지를 읽고 브랜드 규칙을 만듭니다. <b>저장 전에 먼저 보여 달라<\/b>고 했으니 초안을 읽고 확인한 뒤 “저장해”라고 답합니다.","prompt":"branding-page.html 을 읽고 내 브랜드 규칙을 CLAUDE.md 파일로 만들어 줘.\n담을 것: 브랜드명, 한 줄 소개, 브랜드 색(#RRGGBB 3개 이내, 가장 많이 쓰인 순서), 글꼴, 말투, 디자인 특징(번호·모양·배치).\n첫 줄에는 \"브랜드명: ○○\" 형식으로 써 줘.\n페이지에 없는 내용은 지어내지 말고 [확인필요]로 남겨 줘.\n다 만들면 내용을 먼저 보여 주고, 내가 확인하기 전에는 저장하지 마.","tip":"<b>[확인필요]<\/b>는 클로드가 모르는 것을 지어내지 않았다는 표시입니다. 아는 내용이면 알려 주고, 모르면 그대로 두세요.","g":"d3"},{"ch":"15장","kind":"요청문","title":"첫 자료(inputs/intro.md) 만들기","desc":"카드뉴스에 들어갈 글을 페이지 내용만으로 만듭니다. 없는 내용은 쓰지 말라고 분명히 적습니다.","prompt":"branding-page.html 에 있는 내용만 써서, 내 브랜드를 처음 소개하는 글을 inputs/intro.md 로 만들어 줘.\n첫 줄은 \"주제: (30자 이내)\", 한 줄 띄우고 본문은 200~400자.\n말투는 CLAUDE.md 를 따라 줘.\n페이지에 없는 내용은 아예 쓰지 마.\n저장하기 전에 내용을 먼저 보여 줘.","tip":"초안과 함께 <b>점검 네 줄<\/b>(주제 글자 수·본문 글자 수·출처·말투)이 나옵니다. 16장 검사기의 예고편입니다.","g":"d3"},{"ch":"15장","kind":"요청문","title":"[확인필요] 문장은 빼고 저장","desc":"자료에 <code>[확인필요]<\/code>가 남으면 카드뉴스에 그 글자가 그대로 찍힙니다. 저장 전에 뺍니다.","prompt":"마지막 '설립 연도: [확인필요]' 문장은 빼고 저장해","tip":"고칠 곳만 한국어로 말하면 나머지는 그대로 둡니다.","g":"d3"},{"ch":"15장","kind":"요청문","title":"디자인 시안 3개 받기","desc":"같은 글·같은 브랜드로 디자인만 다른 시안을 3개 받아 하나를 카드 틀로 정합니다. 인스타 세로 카드는 <b>1080×1350<\/b>(4:5)입니다.","prompt":"CLAUDE.md 의 브랜드 규칙과 branding-page.html 의 디자인 느낌으로, inputs/intro.md 내용을 인스타 카드뉴스 5장으로 만들어 줘.\n카드 1장 크기는 1080×1350이고, 한 HTML 파일 안에 5장을 가로로 나란히 보여 줘.\n화면에서는 한눈에 보이게 작게 줄여서 보여 줘.\n서로 다른 디자인으로 시안 3개를 만들어서 output/draft/draft-1.html, draft-2.html, draft-3.html 로 저장해 줘.\n자료에 없는 내용은 쓰지 마.","tip":"5장 구성은 1장 표지 / 2~4장 핵심 세 가지 / 5장 마무리. 이 구성이 16장 규칙표에 그대로 들어갑니다.","g":"d3"},{"ch":"15장","kind":"요청문","title":"고른 시안에 로고와 사진 넣기","desc":"틀을 저장하기 <b>전에<\/b> 넣어야 다음 카드뉴스에도 자동으로 들어갑니다. 예시는 시안 2번, 내 로고가 밝은 색이면 “검은색이라” 문장은 지웁니다.","prompt":"output/draft/draft-2.html 은 그대로 두고, 복사해서 output/draft/draft-2-logo.html 로 새로 만들어 줘.\n- assets/logo.png 로고를 1장(표지)과 5장(마무리) 위쪽에 작게 넣어 줘. 로고가 검은색이라 어두운 배경에서 안 보이니, 로고 뒤에 작은 흰색 바탕을 깔아 줘. 로고 모양과 색은 바꾸지 마.\n- assets/profile.jpg 사진을 5장(마무리)에 동그랗게 잘라서 넣어 줘.\n- 글자 내용과 나머지 디자인은 바꾸지 마.\n다 만들면 무엇을 바꿨는지 알려 줘.","tip":"<code>assets<\/code> 폴더는 <code>day3-cardnews<\/code> 바로 아래에. 파일 이름은 소문자·띄어쓰기 없이, 대소문자까지 정확히.","g":"d3"},{"ch":"15장","kind":"요청문","title":"내 카드 틀(card-template.html) 저장하기","desc":"디자인은 고정하고 글자만 <code>{{TITLE_1}}<\/code> 같은 빈칸으로 뚫습니다. 괄호 <code>(1)<\/code>을 고른 시안 번호로 바꾸고, 로고를 안 넣었다면 <code>-logo<\/code>를 지웁니다.","prompt":"output/draft/draft-(1)-logo.html 을 내 카드 틀로 정할게. 이 디자인으로 card-template.html 을 이 폴더(day3-cardnews)에 새로 만들어 줘. draft 파일들은 그대로 둬.\n규칙:\n- 카드 5장은 각각 <section class=\"card\"> 로 감싸고 크기는 1080×1350\n- 카드마다 바뀌는 글자 자리는 {{TITLE_1}} {{BODY_1}} … {{TITLE_5}} {{BODY_5}} 로 비워 둬\n- 1장은 표지, 2~4장은 본문, 5장은 마무리\n- 카드 위의 작은 문구(이름표)도 지우지 말고 {{EYEBROW_1}} … {{EYEBROW_5}} 자리로 비워 둬\n- 강조는 빼지 마. 글 안에 <em>강조할 말<\/em>을 쓰면 시안에서 강조하던 모양(색·밑줄 등) 그대로 보이게 해 줘\n- 이번 자료에만 맞는 목록이나 표는 제목과 설명 자리로 바꿔도 돼\n- 로고와 사진은 assets 폴더에서 불러오게 경로를 맞춰 줘 (틀 위치가 바뀌었으니까)\n- 색, 글꼴, 배치, 로고, 사진은 바꾸지 마\n저장하기 전에 무엇을 바꿨는지 먼저 알려 줘. 시안에 있던 디자인 중 틀에서 빠지는 것이 있으면 꼭 따로 알려 줘.","tip":"메모장(맥은 일반 텍스트)에서 숫자를 고친 뒤 전체를 복사해 붙여넣으세요. 입력창에 바로 붙이면 접혀서 고치기 어렵습니다.","g":"d3"},{"ch":"15장","kind":"요청문","title":"틀에 원래 글이 남아 있을 때","desc":"시안의 문장이 빈칸으로 바뀌지 않은 자리만 짚어 고칩니다.","prompt":"2장 제목 자리가 원래 글 그대로 남아 있어. {{TITLE_2}} 빈칸으로 바꿔 줘","tip":"한 번에 다 고치라고 하기보다 남은 자리를 하나씩 짚는 편이 정확합니다.","g":"d3"},{"ch":"15장","kind":"요청문","title":"틀에서 로고·사진이 안 보일 때","desc":"틀은 <code>day3-cardnews<\/code>에, 그림은 <code>assets<\/code>에 있습니다. 시안을 그대로 복사하면 경로가 한 단계 어긋납니다.","prompt":"card-template.html에서 로고와 사진이 안 보여. assets 폴더 경로를 확인해서 고쳐 줘.","tip":"","g":"d3"},{"ch":"16장","kind":"요청문","title":"규칙표 만들기 — 네 칸으로","desc":"<b>입력 조건 / 작업 순서 / 검사 기준 / 중단 규칙.<\/b> 내가 정하지 않은 것은 클로드가 정하지 말고 질문으로 남기게 합니다.","prompt":"지금까지 만든 CLAUDE.md, card-template.html, inputs/intro.md 를 보고, 카드뉴스를 매번 똑같이 만들기 위한 규칙표를 만들어 줘.\n4칸으로 나눠 줘: 입력 조건 / 작업 순서 / 검사 기준 / 중단 규칙\n내가 아직 정하지 않은 것은 네가 정하지 말고 질문으로 남겨 줘.\n파일은 아직 만들지 마.","tip":"이 한 줄이 없으면 클로드가 나머지를 알아서 정해 버립니다. 나중에 “왜 이렇게 됐지?”를 알 수 없게 됩니다.","g":"d3"},{"ch":"16장","kind":"요청문","title":"쏟아진 질문에 한꺼번에 답하기","desc":"질문이 열 개 넘게 나와도 하나씩 답하지 않습니다. 오늘 쓰는 기본값입니다. 그대로 붙여넣으세요.","prompt":"질문에 답할게. 이 답과 고칠 점을 반영해서 최종 규칙표를 보여 줘. 파일은 아직 만들지 마.\n1. 결과: output/cardnews/(자료 파일 이름)/cardnews.html 로 저장하고, 카드 글은 같은 폴더 cards.json 에도 저장\n2. 내보내기: HTML만. PNG는 만들지 않음\n3. 카드 나누기: 의미 단위로. 1장 표지는 주제, 2~4장은 핵심 3가지, 5장은 브랜드명과 한 줄 소개(CLAUDE.md)로 마무리\n4. 글자 수: 제목 18자, 설명 60자, 작은 문구 12자 이내 (<em>, <br>은 세지 않음). 넘으면 뜻을 지키며 줄여 씀\n5. 작은 문구: 자료 속 낱말로 짧게\n6. [확인필요]: 카드에 넣지 않음. 자료에 없는 내용이 필요하면 만들지 말고 멈춤\n7. 강조: 카드마다 제목과 설명을 합쳐 핵심 낱말 1곳만 <em>\n8. 재실행: 덮어쓰지 않고 -2, -3을 붙인 새 폴더\n9. 시안: 만들지 않음. card-template.html 하나만 씀\n10. 저장 전 확인: 묻지 않고 바로 만든 뒤, 검사 결과를 보고\n11. 1장 설명: 자료 첫 부분을 한 줄로 요약\n12. 핵심이 3개보다 많으면: 글에 나온 순서대로 앞의 3개\n13. 5장 한 줄 소개: CLAUDE.md 한 줄 소개의 첫 줄\n14. cards.json 형식: {\"topic\": 주제, \"cards\": [{\"eyebrow\": 작은 문구, \"title\": 제목, \"body\": 설명}, … 5개]}\n15. 검사 실패: 글만 고쳐서 최대 2번 다시. 그래도 실패하면 멈추고 실패 이유를 보고\n16. inputs 의 모든 .md 파일에 같은 글 형식(첫 줄 주제:, 본문 200~400자)을 적용\n고칠 점: 입력은 intro.md 하나가 아니라 inputs 폴더의 .md 파일 아무거나(실행할 때 정함)\n이제 더 묻지 마. 그래도 남은 것이 있으면 네가 정하고, 표에 \"기본값\"이라고 표시해 줘.","tip":"답한 뒤 <b>(기본값)<\/b> 표시를 찾아보세요. 내가 답하지 않아 클로드가 정한 자리입니다. 한 번은 눈으로 봐야 합니다.","g":"d3"},{"ch":"16장","kind":"요청문","title":"검사기(check.js) 만들기","desc":"규칙 중 <b>프로그램이 셀 수 있는 것<\/b>만 검사합니다. 설치는 하지 말고 Node 기본 기능만 쓰게 합니다.","prompt":"방금 최종 규칙표의 검사 기준 중에서 프로그램으로 셀 수 있는 것만 검사하는 스크립트를 .claude/skills/cardnews/check.js 로 만들어 줘. Node 기본 기능만 쓰고 설치는 하지 마.\n사용법: node .claude/skills/cardnews/check.js output/cardnews/(폴더) [--json]\n- --json 이 붙으면 cards.json 만 검사: 카드 5장, 작은 문구 12자·제목 18자·설명 60자 이내(<em>, <br>은 세지 않음), 카드마다 <em> 1곳\n- --json 이 없으면 cardnews.html 도 검사: section class=\"card\" 5개, 1080과 1350, 남은 {{ }} 0건, [확인필요] 0건, cards.json 의 제목이 모두 들어 있는지\n통과면 \"통과\", 실패면 \"실패\"와 이유를 한 줄씩 출력해 줘.\n다 만들면, 아직 결과가 없는 output/cardnews/test 로 한 번 실행해서 \"실패\"가 나오는지 보여 줘.","tip":"여기서 나오는 빨간 <b>실패<\/b>는 정상입니다. 검사기는 검사기부터 시험해야 믿을 수 있습니다.","g":"d3"},{"ch":"16장","kind":"요청문","title":"규칙표와 검사기를 SKILL.md로 굳히기","desc":"<code>/cardnews<\/code> 한 줄로 부르는 나만의 스킬을 만듭니다. 맨 위 <code>name<\/code>과 <code>description<\/code>이 이름표입니다.","prompt":"최종 규칙표와 check.js 로 카드뉴스 스킬을 만들어 줘. 파일: .claude/skills/cardnews/SKILL.md\n- 맨 위 설정: name 은 cardnews. description 에는 \"inputs 의 자료 .md 와 CLAUDE.md, card-template.html 로 카드뉴스 5장을 만들고 검사한다. /cardnews 로 실행. 입력이 빠지면 만들지 않고 멈춘다\"는 내용\n- 본문: 최종 규칙표의 입력 조건 / 작업 순서 / 검사 기준 / 중단 규칙을 그대로 옮겨 줘\n- 작업 순서 안에 check.js 실행을 넣어 줘: cards.json 저장 뒤 --json 으로 1차 검사, cardnews.html 저장 뒤 --json 없이 최종 검사\n- 화면 검사는 크롬이 있으면 하고, 없으면 건너뛰고 \"화면 검사 건너뜀\"이라고 보고\n- 멈출 때는 표를 쓰지 말고 이 네 줄로만 보고: [중단 보고] / - 누락·오류 항목: / - 확인한 위치: / - 사용자에게 받을 것:\n- 맨 끝에 \"변경 기록\" 칸을 만들고 \"처음 작성\" 한 줄\n저장한 뒤 파일 위치와 줄 수만 알려 줘.","tip":"맨 위 <code>---<\/code> 네 줄이 깨지면 <code>/cardnews<\/code>가 목록에 안 보입니다. 직접 고치지 말고 클로드에게 고치게 하세요.","g":"d3"},{"ch":"16장","kind":"요청문","title":"스킬이 제대로 만들어졌는지 6항목 점검","desc":"고치지 말고 확인만 시킵니다. <b>○가 여섯 개면 통과<\/b>. ×가 있으면 그 항목만 짚어 말합니다.","prompt":".claude/skills/cardnews 폴더 구조와 SKILL.md 를 확인만 해 줘. 고치지 마.\n아래가 모두 들어 있는지 ○/× 로만 알려 줘.\n1. 맨 위 설정(name, description)에 오류가 없음\n2. 입력 조건 / 작업 순서 / 검사 기준 / 중단 규칙 4칸\n3. check.js --json 1차 검사와 --json 없는 최종 검사\n4. 크롬이 없으면 화면 검사 건너뛰기\n5. [중단 보고] 네 줄 형식\n6. 변경 기록 칸","tip":"<code>1 skill available<\/code>이 보이면 클로드가 방금 만든 스킬을 알아본 것입니다. 껐다 켤 필요 없습니다.","g":"d3"},{"ch":"16장","kind":"명령어","title":"내 스킬 첫 실행","desc":"<code>/cardnews<\/code> + 한 칸 + 자료 파일. 이 명령은 <b>클로드 코드의 검은 창<\/b>에 넣습니다. 웹 채팅창에서는 실행되지 않습니다.","prompt":"/cardnews inputs/intro.md","tip":"엔터 전에 <code>/cardnews<\/code>가 파란 글자로 바뀌었는지, 파일 이름 끝 <code>.md<\/code>까지 맞는지 확인하세요.","g":"d3"},{"ch":"17장","kind":"요청문","title":"중단 시험용 자료 2개 만들기","desc":"스킬이 잘 멈추는지 보려면 일부러 틀린 자료가 필요합니다. <b>intro.md는 고치지 말라고<\/b> 분명히 적습니다.","prompt":"inputs/intro.md 를 바탕으로 중단 시험용 파일 2개를 만들어 줘. intro.md 는 고치지 마.\n1. inputs/test-no-topic.md : intro.md 에서 첫 줄 \"주제:\" 줄만 지운 것\n2. inputs/test-short.md : 주제 줄은 그대로 두고, 본문은 앞의 두 문장만 남긴 것\n만든 뒤 각 파일의 첫 줄과 본문 글자 수만 알려 줘.","tip":"결과에서 <b>(빈 줄)<\/b>과 <b>75자<\/b> 같은 표시가 눈에 보이면 제대로 만들어진 것입니다.","g":"d3"},{"ch":"17장","kind":"명령어","title":"중단 시험 ① — 주제 줄이 없는 자료","desc":"<b>멈추는 것이 정상<\/b>입니다. 파일이 하나도 생기지 않고, <code>[중단 보고]<\/code> 네 줄로 이유를 알려 줘야 합니다.","prompt":"/cardnews inputs/test-no-topic.md","tip":"파일 이름 끝이 <code>.mdD<\/code>처럼 들어가면 “파일이 없다”는 답이 옵니다. 그건 중단 시험의 결과로 세지 마세요.","g":"d3"},{"ch":"17장","kind":"명령어","title":"중단 시험 ② — 본문이 짧은 자료","desc":"이번에도 멈춰야 정상입니다. “5장을 채우려면 자료에 없는 내용을 지어내야 합니다”라는 문장이 나오면 성공입니다.","prompt":"/cardnews inputs/test-short.md","tip":"만들어 버렸다면 규칙이 약한 것입니다. “입력 조건이 안 맞으면 파일을 하나도 만들지 말고 멈춰”를 SKILL.md에 한 줄 넣습니다.","g":"d3"},{"ch":"17장","kind":"요청문","title":"두 번째 자료(service.md) 만들기","desc":"첫 자료와 다른 주제로, 페이지에 있는 내용만 씁니다. 같은 명령으로 다른 카드뉴스가 나오는지 확인합니다.","prompt":"branding-page.html 에 있는 내용만 써서, inputs/intro.md 와 다른 주제로 글 하나를 inputs/service.md 로 만들어 줘.\n주제는 \"내가 하는 일(서비스·강의·상품) 중 한 가지\"로 골라 줘.\n첫 줄은 \"주제: (30자 이내)\", 한 줄 띄우고 본문은 200~400자. 말투는 CLAUDE.md 를 따라 줘.\n페이지에 없는 내용은 아예 쓰지 마. 저장하기 전에 내용을 먼저 보여 줘.","tip":"자료에 사람·기관 이름이 들어갔는지 확인하세요. 카드뉴스는 공개물이라 이름이 그대로 실립니다.","g":"d3"},{"ch":"17장","kind":"명령어","title":"같은 명령, 다른 재료 — 두 번째 세트","desc":"스킬도, 틀도, 검사기도 그대로입니다. 파일 이름만 바꿉니다. 결과는 <code>output/cardnews/service/<\/code>에 새로 생깁니다.","prompt":"/cardnews inputs/service.md","tip":"","g":"d3"},{"ch":"17장","kind":"요청문","title":"공개물에서 기관 이름 빼기","desc":"빼고 나면 본문이 200자 아래로 내려가 중단될 수 있습니다. 클로드가 다른 문장으로 채우면 무엇을 빼고 더했는지 꼭 읽으세요.","prompt":"기관 이름은 빼고 저장해","tip":"","g":"d3"},{"ch":"17장","kind":"요청문","title":"아쉬운 점을 규칙 한 줄로 고치기","desc":"이번 자료에만 맞추지 말고 <b>다른 자료에도 쓸 수 있게<\/b>. 고치기 전에 문장과 넣을 칸을 먼저 보게 합니다.","prompt":"두 카드뉴스(intro, service)를 보니 아쉬운 점이 있어: (아쉬운 점)\n이걸 고칠 규칙 1줄을 SKILL.md 에 추가하고 싶어. 다른 자료에도 쓸 수 있게 일반적인 문장으로 만들어 줘.\n1. 추가할 문장과 SKILL.md 의 어느 칸(입력 조건 / 작업 순서 / 검사 기준 / 중단 규칙)에 넣을지 먼저 보여 줘.\n2. 내가 확인하기 전에는 고치지 마.\n3. 확인하면 SKILL.md 에 넣고, 맨 끝 변경 기록에 \"오늘 날짜 (바꾼 내용)\" 한 줄을 남겨 줘.","tip":"규칙은 <b>검사할 수 있어야<\/b> 규칙입니다. “좋은 카드뉴스를 만든다”는 규칙이 아닙니다.","g":"d3"},{"ch":"17장","kind":"요청문","title":"보여 준 규칙 문장을 승인하기","desc":"문장이 기존 규칙과 부딪히지 않는지 확인한 뒤 승인합니다.","prompt":"좋아, 넣어 줘","tip":"초록색 <code>+<\/code>는 새로 더한 줄, 빨간색 <code>-<\/code>는 지운 줄입니다. 변경 기록에도 한 줄이 남아야 합니다.","g":"d3"},{"ch":"17장","kind":"명령어","title":"고친 규칙으로 다시 만들기","desc":"처음과 똑같은 한 줄을 다시 실행합니다. 덮어쓰지 않고 <code>service-2<\/code> 폴더에 쌓입니다.","prompt":"/cardnews inputs/service.md","tip":"이미 만든 카드뉴스는 바뀌지 않습니다. 규칙은 <b>다음 실행<\/b>부터 적용됩니다.","g":"d3"},{"ch":"18장","kind":"요청문","title":"카드 5장을 고화질 PNG로 저장하기","desc":"인스타그램은 웹페이지가 아니라 그림 파일을 받습니다. 카드 한 장을 원래 크기로 그린 뒤 그 영역만 정확히 찍습니다.","prompt":"output/cardnews/(폴더)/cardnews.html 의 카드 5장을 각각 1080×1350 크기의 PNG 그림으로 저장해 줘.\n파일 이름은 card-1.png ~ card-5.png, 같은 폴더에 저장해 줘.\ncardnews.html 과 다른 파일은 고치지 마. 설치는 하지 마.\n다 하면 파일 이름과 크기만 알려 줘.","tip":"끝나면 파일 속성에서 <b>너비 1080·높이 1350<\/b>을 눈으로 확인하세요. 2160×2700이면 같은 비율이라 그대로 써도 됩니다.","g":"d3"},{"ch":"18장","kind":"요청문","title":"카드 테두리·그림자 빼고 저장","desc":"브라우저가 그린 연한 테두리나 그림자는 인스타에서 확대하면 눈에 띕니다.","prompt":"카드 테두리 선과 그림자는 빼고 저장해 줘. 카드 안의 디자인은 그대로.","tip":"","g":"d3"},{"ch":"18장","kind":"요청문","title":"카드마다 다른 여백 맞추기","desc":"넘겨 볼 때 카드가 위아래로 들썩이는 원인은 틀입니다. 다섯 장의 여백을 같게 맞춥니다.","prompt":"카드마다 위아래 여백이 조금씩 달라. 다섯 장의 여백을 같게 맞춰 줘. 디자인과 글자는 바꾸지 마.","tip":"오른쪽에 세로 스크롤바가 찍히면 “스크롤바를 숨기고 카드 영역만 정확히 잘라 줘”라고 한 줄 더.","g":"d3"},{"ch":"18장","kind":"요청문","title":"글꼴이 기본 고딕으로 찍힐 때","desc":"카드 글꼴은 인터넷에서 불러옵니다. 글꼴이 도착하기 전에 찍으면 밋밋한 고딕으로 저장됩니다.","prompt":"카드의 글꼴이 그림에서 기본 고딕으로 나와. 글꼴이 다 불러와진 것을 확인한 뒤에 찍어 줘.","tip":"인터넷 연결을 확인하고 다시 저장하는 것이 첫 번째 해결책입니다.","g":"d3"},{"ch":"18장","kind":"요청문","title":"그림이 모두 하얗게 나올 때","desc":"카드가 그려지기 전에 찍힌 것입니다. 화면에 다 그려진 뒤 찍게 합니다.","prompt":"카드가 화면에 다 그려진 뒤에 찍어 줘. 각 카드를 따로 열어서 찍어도 좋아.","tip":"그래도 하얗다면 크롬·엣지가 없는 환경입니다. 18장의 플랜B(직접 캡처)로 넘어가세요.","g":"d3"},{"ch":"18장","kind":"요청문","title":"여러 세트를 한 번에 PNG로","desc":"세트가 세 개쯤 쌓이면 폴더를 오갈 필요 없이 한 번에 시킵니다.","prompt":"output/cardnews 아래 intro, service, service-2 세 폴더의 cardnews.html 을 각각 카드 5장 PNG로 저장해 줘.\n각 폴더 안에 card-1.png ~ card-5.png 로 저장하고, 서로 덮어쓰지 마.\n다 하면 폴더별로 파일 이름과 크기만 알려 줘.","tip":"","g":"d3"},{"ch":"18장","kind":"요청문","title":"비어 있는 장만 다시 저장","desc":"한 번에 여러 세트를 시키면 중간에 하나를 건너뛸 때가 있습니다. 전부 다시 시키지 말고 빠진 것만 짚습니다.","prompt":"service-2 폴더의 card-3.png와 card-4.png가 비어 있어. 그 두 장만 다시 저장해 줘. 나머지는 그대로 둬.","tip":"전부 다시 하면 잘된 것까지 덮어쓰거나 이름이 <code>card-1-2.png<\/code>처럼 늘어납니다.","g":"d3"},{"ch":"18장","kind":"요청문","title":"카톡용으로 가벼운 PNG 사본","desc":"인스타에 올리는 것이 목적이라면 그냥 올려도 됩니다. 카톡 전송이 필요할 때만 사본을 만듭니다.","prompt":"card-3.png를 카톡으로 보내기 좋게 조금 가볍게(용량을 줄여서) 하나 더 만들어 줘","tip":"","g":"d3"},{"ch":"19장","kind":"요청문","title":"내가 쓴 글을 카드뉴스 자료로 저장","desc":"이번에는 페이지에서 뽑지 않고 내가 쓴 글을 넣습니다. 파일 이름은 영어 소문자로 짧게(<code>event<\/code>, <code>notice<\/code>).","prompt":"아래 글을 카드뉴스 자료로 inputs/(파일 이름).md 에 저장해 줘.\n첫 줄은 \"주제: (30자 이내)\"로 붙이고, 본문은 200~400자로 맞춰 줘.\n내가 쓴 내용에 없는 말은 더하지 마.\n저장하기 전에 보여 줘.\n\n(여기에 내 글 붙여넣기)","tip":"워드·한글에서 복사하면 따옴표가 둥근 모양으로 바뀝니다. 메모장이나 일반 텍스트로 붙여넣으세요.","g":"d3"},{"ch":"19장","kind":"명령어","title":"새 자료로 카드뉴스 찍어 내기","desc":"다섯 단계의 세 번째. 파일 이름만 바꾸면 같은 디자인의 새 카드뉴스가 나옵니다.","prompt":"/cardnews inputs/(파일 이름).md","tip":"<code>/cardnews<\/code>가 안 보이면 <code>day3-cardnews<\/code> 폴더에서 켰는지 확인하세요. 이 스킬은 그 폴더에서만 삽니다.","g":"d3"},{"ch":"19장","kind":"양식","title":"내 글이 200자보다 짧을 때 — 사실만 더하기","desc":"첫 번째 선택지(그대로 저장)를 고르면 다음 실행에서 멈춥니다. 지어내지 말고 내가 아는 사실을 더합니다.","prompt":"아래 내용을 더해서 200자 이상으로 맞춰 줘. 아래에 없는 말은 더하지 마.\n- 대상: (예: 처음 배우는 분)\n- 시간: (예: 3시간)\n- 준비물: (예: 노트북)\n- 가져가는 것: (예: 내 카드뉴스 5장)\n- 문의: (공개해도 되는 연락처)","tip":"개인 휴대폰 번호를 넣으면 카드뉴스에 그대로 찍혀 공개됩니다. 사업용 번호·인스타 DM·공개용 메일만.","g":"d3"},{"ch":"19장","kind":"요청문","title":"빨간 1 failed의 이유만 묻기","desc":"맨 아래 검사 결과가 “통과”라면 결과물은 괜찮습니다. 궁금할 때 원인만 확인합니다.","prompt":"방금 실행에서 \"1 failed\"는 어떤 명령이 왜 실패한 거야? 고치지 말고 알려만 줘.","tip":"문제는 두 경우뿐입니다. <b>검사 결과가 실패<\/b>이거나 <b>카드뉴스 파일이 아예 없을 때<\/b>.","g":"d3"},{"ch":"19장","kind":"요청문","title":"카드뉴스 파일이 없을 때 원인 묻기","desc":"없는 파일을 억지로 만들게 하지 말고, 어디까지 했는지 먼저 확인합니다.","prompt":"방금 실행에서 어디까지 했고 왜 파일이 없어? 고치지 말고 알려만 줘.","tip":"실행 중 <code>Esc<\/code>를 눌렀는지, 자료의 첫 줄과 글자 수가 규칙에 맞는지 먼저 떠올려 보세요.","g":"d3"},{"ch":"레시피 01","kind":"요청문","title":"내 프로젝트 지침 한 장 만들기","desc":"매번 하던 설명을 <code>CLAUDE.md<\/code> 한 장으로 끝냅니다. 새 폴더에서 클로드 코드를 켜고, 이 요청문을 그대로 붙여넣으세요.","prompt":"이 폴더에 내 프로젝트 지침서 CLAUDE.md 를 만들어 줘. 아래 내용을 담아 줘.\n- 답변: 항상 한국어로, 짧고 단정하게. 미사여구 금지\n- 자료에 없는 내용은 지어내지 말고 [확인필요]로 표시\n- 숫자·날짜·이름은 내가 준 자료에 있는 것만 사용\n- 형식을 정해 주면 그 형식이 먼저. 없으면 결론 3줄 → 근거 → 다음 할 일 순서\n- 결과물은 새 파일 이름으로 저장하고, 원본은 덮어쓰지 않기\n- 저장하기 전에 무엇을 바꿀지 먼저 알려 주기\n\n[내 정보]\n- 이름: (내 이름)\n- 하는 일: (한 줄)\n- 자주 쓰는 말투: (예: 합니다체, 짧게)\n- 피해야 할 것: (예: 이모지, 영어 섞기)\n\n저장한 뒤 파일 위치와 줄 수만 알려 줘.","tip":"지침은 한 번 쓰고 끝이 아니라, 아쉬울 때 한 줄씩 더하는 규칙표입니다. 3일차에 만드는 규칙표를 넣어도 좋습니다.","g":"recipe"},{"ch":"레시피 02","kind":"요청문","title":"10초 자기소개 모션 영상 만들기","desc":"HyperFrames 플러그인을 단 폴더에서 실행합니다. 이름·키워드·한 줄 소개만 바꾸면 내 영상이 됩니다.","prompt":"나를 소개하는 10초 모션영상을 만들어 줘.\n이름은 (내 이름), 키워드는 (키워드 3개), 한 줄 소개는 \"(한 줄 소개)\"야.\n- 화면: 1920×1080, 30fps, 길이 10초, 장면 3개\n- 색: (배경색, 글자색, 강조색) 세 가지만\n- 첫 장면에 assets/images/profile.jpg 사진을 둥글게 잘라서 넣기\n- 글자는 한 장면에서 1.5초 이상 보이게, 가장자리 10% 안쪽에는 두지 않기\n- 배경음악은 인터넷에서 받지 말고 코드로 직접 만들고, 끝은 서서히 작아지게\n- 완성하면 renders 폴더에 (내소개.mp4)로 저장해 줘","tip":"먼저 소리 없이 만들고, 무음으로 확인한 뒤 BGM과 효과음을 얹으세요. 짧은 영상은 소리가 절반입니다.","g":"recipe"},{"ch":"레시피 03","kind":"요청문","title":"카드뉴스 5장을 찍어 내는 틀 만들기","desc":"한 번 만들면 재료만 바꿔 계속 찍어 낼 수 있습니다. 첫 실행은 시안 3개 → 틀 저장 → 카드 5장 순서로.","prompt":"내 브랜드로 인스타 카드뉴스 5장을 만드는 틀을 만들어 줘.\n1. 먼저 서로 다른 디자인 시안 3개를 output/draft/draft-1.html ~ draft-3.html 로 만들어 줘.\n   카드 1장은 1080×1350, 한 파일에 5장을 가로로 나란히. 1장 표지 / 2~4장 핵심 3가지 / 5장 마무리.\n2. 내가 고른 시안으로 card-template.html 을 만들어 줘.\n   글자 자리는 {{TITLE_1}} {{BODY_1}} … {{TITLE_5}} {{BODY_5}} 빈칸으로, 색·글꼴·로고·사진은 그대로.\n3. inputs 폴더의 .md 자료(첫 줄 \"주제:\", 본문 200~400자)를 받아 카드 5장을 만들고,\n   제목 18자·설명 60자·작은 문구 12자·카드 5장·남은 빈칸 0건을 검사하는 check.js 를 만들어 줘.\n4. 자료가 형식에 안 맞으면 카드를 만들지 말고 [중단 보고] 네 줄로 알려 줘.\n저장하기 전에 계획을 먼저 보여 줘.","tip":"규칙 → 검사기 → 스킬 순서로 굳히면 3주 뒤에도 같은 디자인이 나옵니다. 결과물보다 만드는 방법이 남습니다.","g":"recipe"},{"ch":"레시피 04","kind":"요청문","title":"긴 자료 1분 요약 + 원문 대조","desc":"회의록·보고서·PDF를 읽을 때. 매끄러운 요약보다 <b>숫자와 날짜를 눈으로 확인할 수 있는 표<\/b>가 쓸모 있습니다.","prompt":"첨부한 자료를 1분 안에 읽을 수 있게 정리해 줘.\n1. 한 줄 결론 (누가·무엇을·언제까지)\n2. 결정사항 / 할 일 / 확인할 것 — 세 묶음으로, 할 일은 기한 순서\n3. 숫자·날짜·금액은 표로 뽑고, 원문 쪽 번호나 위치를 함께 적기\n4. 자료에 없어서 내가 확인해야 할 것 3개\n5. 요약이 원문과 어긋날 수 있는 문장 3개를 그대로 인용\n\n조건: 자료에 없는 내용은 만들지 말고 [확인필요]로 남겨 줘.\n요약이 매끄러울수록 원문과 대조해야 하니, 인용을 꼭 붙여 줘.\n\n(여기에 자료 붙여넣기 또는 파일 첨부)","tip":"요약을 그대로 믿지 말고, 표에 뽑힌 숫자만 원문에서 한 번씩 확인하세요. 그 3분이 사고를 막습니다.","g":"recipe"},{"ch":"레시피 05","kind":"요청문","title":"정중한 메일 초안 — 요청과 거절","desc":"관계는 남기고 용건은 첫 세 줄에. 받는 사람과 상황만 바꿔 쓰면 됩니다.","prompt":"아래 상황으로 메일 초안을 써 줘. 보내기 전에 내가 검토할 거야. 발송은 하지 마.\n\n[상황]\n- 받는 사람: (누구, 어떤 관계)\n- 용건: (요청 / 거절 / 재요청 중 하나)\n- 내가 원하는 결론: (예: 11월 30일까지 견적 회신)\n- 반드시 지킬 조건: (예: 예산은 이미 정해져 있음)\n- 피해야 할 말: (예: 변명처럼 들리는 표현)\n\n[형식]\n1. 제목: 용건이 한눈에 보이게\n2. 첫 세 줄 안에 용건과 원하는 행동\n3. 본문은 5문장 이내, 감정적 표현 없이\n4. 거절이면: 못 하는 이유 한 줄 + 대안 한 줄 + 관계를 남기는 마무리\n5. 마지막에 내가 확인해야 할 빈칸을 [확인]으로 표시","tip":"거절 메일은 “안 됩니다”보다 “이번에는 어렵고, 대신 이렇게 할 수 있습니다”가 오래 남습니다. 대안 한 줄을 꼭 넣으세요.","g":"recipe"}],"faq":[{"ch":"해결 01","title":"claude를 쳤는데 “인식할 수 없는 명령”이라고 나와요","desc":"설치가 안 된 것이 아니라, <b>옛 창이 새 프로그램을 아직 모르는<\/b> 경우가 90%입니다.","steps":["PowerShell(맥은 터미널) 창을 완전히 닫고 새로 엽니다. 최소화나 탭 닫기는 소용없습니다.","새 창에서 claude --version을 입력해 숫자가 나오는지 봅니다.","그래도 안 되면 컴퓨터를 한 번 재부팅한 뒤 다시 확인합니다."],"prompt":"claude --version","tip":"설치 직후 창을 닫았다 여는 것, 이 한 단계 때문에 30분을 헤매는 분이 정말 많습니다."},{"ch":"해결 02","title":"cd를 쳤는데 빨간 오류가 잔뜩 떠요","desc":"대부분 <b>cd와 주소 사이의 한 칸<\/b>이 빠졌거나, 폴더 주소가 잘못 들어간 경우입니다.","steps":["cd를 치고 스페이스바를 한 번 누릅니다. 화면에는 잘 안 보이지만 이 칸이 없으면 명령이 통하지 않습니다.","바탕화면의 폴더를 마우스로 잡아 터미널 창 안으로 천천히 끌어다 놓습니다.","맨 끝이 card-game>처럼 바뀌었는지 확인하고 엔터를 누릅니다."],"prompt":"cd ","tip":"한글 폴더 이름은 가끔 오류의 원인이 됩니다. 처음부터 card-game처럼 짧은 영어로 지으세요."},{"ch":"해결 03","title":"엔터를 눌렀더니 클로드가 그냥 꺼져 버려요","desc":"“이 폴더를 믿어요?” 질문의 <b>기본 선택이 No<\/b>인 경우가 있습니다. 그냥 엔터를 누르면 나가 버립니다.","steps":["다시 claude를 입력해 실행합니다.","화살표(↑↓)로 Yes, I trust this folder에 표시(●나 ▸)를 옮깁니다.","표시가 Yes에 있는 것을 눈으로 확인하고 엔터를 누릅니다."],"prompt":"claude","tip":"폴더마다 한 번씩만 묻습니다. 남에게 받은 낯선 폴더라면 Yes를 누르기 전에 한 번 더 생각하세요."},{"ch":"해결 04","title":"한국어 요청문을 넣었는데 빨간 오류가 떠요","desc":"PS C:\\...>는 윈도우가 명령을 기다리는 자리이고, 클로드가 말을 듣는 자리는 <b>&gt;<\/b> 입력창입니다. 둘은 완전히 다릅니다.","steps":["Ctrl + C(맥은 Control + C)를 눌러 지금 입력된 것을 취소합니다.","claude를 입력하고 엔터를 눌러 클로드를 실행합니다.","맨 아래에 >가 보이면 그때 요청문을 붙여넣습니다."],"prompt":"claude","tip":"순서는 언제나 “먼저 claude, 그다음 요청문”입니다."},{"ch":"해결 05","title":"플러그인을 설치했는데 HeyGen 가입 창이 열려요","desc":"HyperFrames를 만든 회사의 홈페이지가 열린 것입니다. <b>오늘 실습에는 가입이 필요 없습니다.<\/b>","steps":["열린 HeyGen 창을 닫습니다. 결제 정보는 절대 입력하지 않습니다.","터미널로 돌아와 설치가 끝났는지 확인합니다. 멈춰 있으면 Esc를 한 번 누릅니다.","claude plugin install hyperframes@hyperframes를 다시 실행합니다."],"prompt":"claude plugin install hyperframes@hyperframes","tip":"내 컴퓨터에서 mp4를 굽는 일은 계정도, 결제도, 워터마크도 없이 됩니다."},{"ch":"해결 06","title":"영어 선택지 1·2·3이 무서워요","desc":"구조는 늘 <b>무엇을 / 어디에 / 어떻게<\/b> 세 조각입니다. 셋의 차이는 허락의 범위뿐입니다.","steps":["1. Yes — 이번 한 번만 허락. 모르면 이것만 누릅니다.","2. Yes, and don't ask again — 같은 종류를 앞으로 묻지 않음. 처음 배우는 동안에는 쓰지 않습니다.","3. Yes, and switch to auto mode — 이후 질문이 뜨지 않음. Shift+Tab으로 되돌립니다."],"tip":"영상 작업 명령(snapshot·render·lint·check)이면 1번, 삭제(rm·del)나 낯선 다운로드면 No. Esc는 한 번만 — 두 번 누르면 되감기 창이 열립니다.","prompt":""},{"ch":"해결 07","title":"/cardnews가 목록에 안 보여요","desc":"스킬은 <b>그 폴더에서만<\/b> 사는 프로젝트 스킬입니다. 대개 폴더를 잘못 열었거나, SKILL.md 맨 위 네 줄이 깨진 경우입니다.","steps":["day3-cardnews 폴더 안에서 클로드 코드를 켰는지 확인합니다. 바탕화면에서 바로 켜면 다른 폴더입니다.",".claude 폴더가 day3-cardnews 바로 아래에 있는지 확인합니다(숨김 항목 표시 필요). 옮기면 스킬이 사라집니다.","SKILL.md 맨 위가 --- / name: cardnews / description: … / --- 네 줄인지 확인합니다."],"prompt":"/cardnews","tip":"맨 위 설정이 의심되면 직접 고치지 말고 “SKILL.md 맨 위 설정이 잘못된 것 같아. name은 cardnews, description은 한 줄로 고쳐 줘”라고 하세요."},{"ch":"해결 08","title":"빨간 1 failed가 보여요 / 검사에서 실패했어요","desc":"구분은 하나입니다. <b>맨 아래 검사 결과<\/b>가 “통과”인지 “실패”인지 보세요.","steps":["검사 결과가 “통과”이고 결과물 파일이 있으면 그대로 진행합니다. 크롬 화면 캡처 같은 보조 명령이 경고를 내고 끝난 것입니다.","검사 결과가 “실패”면 그 아래 이유를 읽고, 그 이유대로만 고칩니다.","파일이 아예 없으면 실행 중 Esc를 눌렀는지, 자료의 첫 줄과 글자 수가 규칙에 맞는지 확인합니다."],"prompt":"방금 실행에서 \"1 failed\"는 어떤 명령이 왜 실패한 거야? 고치지 말고 알려만 줘.","tip":"없는 파일을 억지로 만들게 하지 마세요. 원인을 먼저 알아야 다음에 같은 일이 안 생깁니다."}],"counts":{"d1":35,"d2":45,"d3":36,"recipe":5,"faq":8},"total":121,"all":129};
+  var $ = function (sel, root) { return (root || document).querySelector(sel); };
+  var state = { tab: 'all', q: '' };
+  var content = $('#content');
+  var emptyBox = $('#empty');
+  var emptySub = $('#emptySub');
+  var searchAll = $('#searchAll');
+  var shown = $('#shown');
+  var toast = $('#toast');
+  var toastTimer = null;
+  var search = $('#q');
+  var searchWrap = $('#searchbox');
+
+  /* ── helpers ─────────────────────────────── */
+  function el(tag, cls, html) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (html != null) node.innerHTML = html;
+    return node;
+  }
+  function plain(html) { return String(html || '').replace(/<[^>]*>/g, ' '); }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('on'); }, 2200);
+  }
+
+  /* ── copy ────────────────────────────────── */
+  function legacyCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    var ok = false;
+    try {
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      ok = document.execCommand('copy');
+    } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () {
+          resolve(legacyCopy(text));
+        });
+      } else {
+        resolve(legacyCopy(text));
+      }
+    });
+  }
+  function onCopy(btn) {
+    var label = btn.querySelector('span');
+    var text = btn._copyText || '';
+    if (!text) return;
+    copyText(text).then(function (ok) {
+      if (!ok) {
+        showToast('복사가 막혔어요. 요청문을 길게 눌러 직접 복사해 주세요.');
+        return;
+      }
+      if (label) label.textContent = '복사 완료!';
+      btn.classList.add('copied');
+      showToast('복사 완료! 클로드 코드의 > 입력창에 붙여넣으세요.');
+      setTimeout(function () {
+        if (label) label.textContent = '요청문 복사';
+        btn.classList.remove('copied');
+      }, 1800);
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var target = e.target;
+    while (target && target !== document) {
+      if (target.classList && target.classList.contains('copy')) {
+        e.preventDefault();
+        onCopy(target);
+        return;
+      }
+      target = target.parentNode;
+    }
+  });
+
+  /* ── render ──────────────────────────────── */
+  function promptBlock(text) {
+    var box = el('div', 'prompt');
+    var bar = el('div', 'pbar');
+    bar.appendChild(el('span', 'plabel', '요청문'));
+    var btn = el('button', 'copy');
+    btn.type = 'button';
+    btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>요청문 복사</span>';
+    btn._copyText = text;
+    bar.appendChild(btn);
+    var pre = document.createElement('pre');
+    pre.textContent = text;
+    box.appendChild(bar);
+    box.appendChild(pre);
+    return { box: box, btn: btn };
+  }
+
+  function makeCard(item) {
+    var art = el('article', 'card');
+    art.setAttribute('role', 'listitem');
+    var top = el('div', 'card-top');
+    top.appendChild(el('span', 'ch', item.ch));
+    top.appendChild(el('span', 'kind', item.kind));
+    art.appendChild(top);
+    var h = el('h3');
+    h.textContent = item.title;
+    art.appendChild(h);
+    art.appendChild(el('p', 'desc', item.desc));
+    var block = promptBlock(item.prompt);
+    block.btn.setAttribute('aria-label', item.title + ' 요청문 복사');
+    art.appendChild(block.box);
+    if (item.tip) art.appendChild(el('p', 'tip', '<b>팁</b>' + item.tip));
+    return art;
+  }
+
+  function makeFaq(item) {
+    var wrapEl = el('details', 'faq');
+    var summary = el('summary');
+    summary.appendChild(el('span', 'q', 'Q'));
+    var qt = el('span', 'qtext');
+    qt.textContent = item.title;
+    summary.appendChild(qt);
+    summary.appendChild(el('span', 'chev', '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'));
+    wrapEl.appendChild(summary);
+    var body = el('div', 'faq-body');
+    body.appendChild(el('p', 'symptom', item.desc));
+    if (item.steps && item.steps.length) {
+      var ol = document.createElement('ol');
+      item.steps.forEach(function (s) {
+        var li = document.createElement('li');
+        li.textContent = s;
+        ol.appendChild(li);
+      });
+      body.appendChild(ol);
+    }
+    if (item.prompt) {
+      var block = promptBlock(item.prompt);
+      block.btn.setAttribute('aria-label', item.title + ' 명령어 복사');
+      body.appendChild(block.box);
+    }
+    if (item.tip) body.appendChild(el('p', 'tip', '<b>팁</b>' + item.tip));
+    wrapEl.appendChild(body);
+    return wrapEl;
+  }
+
+  function makeGroup(group) {
+    var sec = el('section', 'group');
+    sec.id = 'group-' + group.key;
+    var head = el('div', 'group-head');
+    head.appendChild(el('span', 'g-day', group.day));
+    var h2 = document.createElement('h2');
+    h2.textContent = group.name;
+    head.appendChild(h2);
+    head.appendChild(el('span', 'g-meta', group.meta));
+    sec.appendChild(head);
+    var list = el('div', group.kind === 'faq' ? 'faq-list' : 'cards');
+    list.setAttribute('role', 'list');
+    sec.appendChild(list);
+    return { sec: sec, list: list };
+  }
+
+  function haystack(item) {
+    return (item.ch + ' ' + item.title + ' ' + plain(item.desc) + ' ' +
+      (item.prompt || '') + ' ' + plain(item.tip || '') + ' ' +
+      (item.steps ? item.steps.join(' ') : '')).toLowerCase();
+  }
+
+  function render() {
+    var q = state.q.trim().toLowerCase();
+    var count = 0;
+    var any = false;
+    content.innerHTML = '';
+    DATA.groups.forEach(function (group) {
+      if (state.tab !== 'all' && state.tab !== group.key) return;
+      var items;
+      if (group.kind === 'faq') {
+        items = DATA.faq.filter(function (f) { return !q || haystack(f).indexOf(q) !== -1; });
+      } else {
+        items = DATA.prompts.filter(function (p) {
+          return p.g === group.key && (!q || haystack(p).indexOf(q) !== -1);
+        });
+      }
+      if (!items.length) return;
+      any = true;
+      count += items.length;
+      var pair = makeGroup(group);
+      items.forEach(function (item) {
+        pair.list.appendChild(group.kind === 'faq' ? makeFaq(item) : makeCard(item));
+      });
+      content.appendChild(pair.sec);
+    });
+    shown.textContent = count;
+    emptyBox.hidden = any;
+    if (!any) {
+      emptySub.textContent = q
+        ? '다른 낱말로 찾아보세요. 장 번호(13장)나 기능 이름(카드뉴스, PNG)으로도 찾을 수 있습니다.'
+        : '이 탭에는 아직 항목이 없습니다.';
+      searchAll.hidden = false;
+      searchAll.textContent = state.tab === 'all' ? '검색어 지우기' : '전체 보기에서 다시 찾기';
+    }
+  }
+
+  /* ── tabs ────────────────────────────────── */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  function setTab(key, scroll) {
+    state.tab = key;
+    tabs.forEach(function (t) {
+      t.setAttribute('aria-selected', t.dataset.tab === key ? 'true' : 'false');
+      t.tabIndex = t.dataset.tab === key ? 0 : -1;
+    });
+    if (window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', '#' + key);
+    }
+    render();
+    if (scroll) {
+      var bar = $('.tabbar');
+      var off = (bar ? bar.offsetHeight : 0) + 12;
+      var top = Math.max(0, content.getBoundingClientRect().top + window.scrollY - off);
+      if (Math.abs(window.scrollY - top) > 8) window.scrollTo({ top: top, behavior: 'smooth' });
+    }
+  }
+  tabs.forEach(function (t) {
+    var n = t.querySelector('.n');
+    if (n) {
+      var key = t.dataset.tab;
+      n.textContent = key === 'all' ? DATA.all : (DATA.counts[key] || 0);
+    }
+    t.addEventListener('click', function () { setTab(t.dataset.tab, true); });
+  });
+  var tablist = $('.tabs');
+  if (tablist) {
+    tablist.addEventListener('keydown', function (e) {
+      var i = tabs.indexOf(document.activeElement);
+      if (i === -1) return;
+      var next = null;
+      if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === 'Home') next = 0;
+      if (e.key === 'End') next = tabs.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      tabs[next].focus();
+      setTab(tabs[next].dataset.tab, false);
+    });
+  }
+
+  /* ── search ──────────────────────────────── */
+  var timer = null;
+  search.addEventListener('input', function () {
+    var value = search.value;
+    searchWrap.classList.toggle('has-value', value.length > 0);
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      state.q = value;
+      render();
+    }, 110);
+  });
+  $('#clr').addEventListener('click', function () {
+    search.value = '';
+    searchWrap.classList.remove('has-value');
+    state.q = '';
+    render();
+    search.focus();
+  });
+  searchAll.addEventListener('click', function () {
+    search.value = '';
+    searchWrap.classList.remove('has-value');
+    state.q = '';
+    if (state.tab !== 'all') setTab('all', false);
+    else render();
+    var bar = $('.tabbar');
+    var off = (bar ? bar.offsetHeight : 0) + 12;
+    var top = Math.max(0, content.getBoundingClientRect().top + window.scrollY - off);
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  });
+
+  /* ── init ────────────────────────────────── */
+  var initial = (location.hash || '').replace('#', '');
+  var valid = DATA.groups.map(function (g) { return g.key; });
+  setTab(valid.indexOf(initial) !== -1 ? initial : 'all', false);
+  var stat = $('#stat-prompt');
+  if (stat) stat.textContent = DATA.total;
+})();
+</script>
+</body>
+</html>
